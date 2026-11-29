@@ -1,0 +1,8 @@
+.np-schmuck i { position: absolute; width: 6px; height: 6px; border-radius: 50%; opacity: 0; box-shadow: 70px 0px 0 0 currentColor, 61px 35px 0 0 #f6a21d, 35px 61px 0 0 currentColor, 0px 70px 0 0 #f6a21d, -35px 61px 0 0 currentColor, -61px 35px 0 0 #f6a21d, -70px 0px 0 0 currentColor, -61px -35px 0 0 #f6a21d, -35px -61px 0 0 currentColor, 0px -70px 0 0 #f6a21d, 35px -61px 0 0 currentColor, 61px -35px 0 0 #f6a21d, 38px 0px 0 0 currentColor, 33px 19px 0 0 #f6a21d, 19px 33px 0 0 currentColor, 0px 38px 0 0 #f6a21d, -19px 33px 0 0 currentColor, -33px 19px 0 0 #f6a21d, -38px 0px 0 0 currentColor, -33px -19px 0 0 #f6a21d, -19px -33px 0 0 currentColor, 0px -38px 0 0 #f6a21d, 19px -33px 0 0 currentColor, 33px -19px 0 0 #f6a21d; animation: np-feuerwerk 2.4s ease-out infinite; }
+@keyframes np-feuerwerk { 0% { transform: scale(.05); opacity: 1; } 65% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+.np-schmuck i:nth-child(1) { left: 12%; top: 22%; color: #e4572e; animation-delay: -0.0s; animation-duration: 2.4s; }
+.np-schmuck i:nth-child(2) { left: 78%; top: 16%; color: #f6a21d; animation-delay: -0.55s; animation-duration: 2.7s; }
+.np-schmuck i:nth-child(3) { left: 45%; top: 30%; color: #64b432; animation-delay: -1.1s; animation-duration: 3.0s; }
+.np-schmuck i:nth-child(4) { left: 88%; top: 44%; color: #7b83eb; animation-delay: -1.65s; animation-duration: 3.3s; }
+.np-schmuck i:nth-child(5) { left: 25%; top: 50%; color: #e4572e; animation-delay: -2.2s; animation-duration: 3.6s; }
+.np-schmuck i:nth-child(6) { left: 62%; top: 12%; color: #f6a21d; animation-delay: -2.75s; animation-duration: 3.9s; }

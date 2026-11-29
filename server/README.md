@@ -34,6 +34,7 @@ Configuration through environment variables:
 | `NEXTPAD_BACKGROUND_CREDIT` | empty | Image credit for `background.jpg` in the theme directory (background of the start page), e.g. `Photo: Jula2812, CC BY-SA 4.0, Wikimedia Commons`; required for images under a CC licence |
 | `NEXTPAD_BACKGROUND_CREDIT_URL` | empty | Link of the image credit (file page on Commons) |
 | `NEXTPAD_HISTORY_DAYS` | `30` | For this long the timeline shows every single step; older parts only as daily versions (`nextpad compact`) |
+| `NEXTPAD_SCHMUCK` | empty | `kalender`: snow from the first Sunday of Advent until 26 December and fireworks on 31 December and 1 January on the start and help pages, Central European Time, with an off switch; `schnee` or `feuerwerk` shows the decoration right away; empty or `aus`: no decoration. The editor never shows it |
 | `NEXTPAD_SITE_NAME` | empty | Operator shown in the footer of the start page (e.g. `Medienzentrum der Hochschule Musterstadt`) |
 | `NEXTPAD_ADMINS` | empty | Email addresses from Moodle (comma-separated) allowed to change the appearance; Moodle administrators always are |
 | `NEXTPAD_COOKIE_NAME` | `sessionID` | Name of the session cookie set by Moodle |

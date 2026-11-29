@@ -610,7 +610,7 @@ p.hint{{font-size:14px;margin:26px 0 0;color:#fff}} p.hint a{{color:#fff}} .spra
 <input type="text" id="padname" name="padname" maxlength="50" autofocus><button type="submit">{ok}</button></form>
 {account}<p class="hint">NextPad{site}. {hinweis}</p>
 <p class="hint">{wahl}</p>
-</main></div></body></html>"#, account = account_block(&state, &headers, false), wahl = sprachwahl(&state, sp, "/"), site = site_suffix(&state), lang = sp.kuerzel(),
+</main></div>{schmuck}</body></html>"#, schmuck = crate::schmuck::fuer_seite(sp, &state.config.base_path), account = account_block(&state, &headers, false), wahl = sprachwahl(&state, sp, "/"), site = site_suffix(&state), lang = sp.kuerzel(),
             neu = texte::t(sp, "start.c.neues_pad"), oder = texte::t(sp, "start.c.oder_name"), ok = texte::t(sp, "start.c.ok"), hinweis = texte::t(sp, "start.c.hinweis"));
         let mut resp = Html(body).into_response();
         resp.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
@@ -926,7 +926,8 @@ pub fn page_frame(state: &AppState, sp: Sprache, wahl: Option<&str>, title: &str
 /// Seitenrahmen der Layouts nextpad, rund und eckig: Kopf mit Dachmarke und Produktname, Fuß mit Hilfe und Pflichtlinks.
 #[allow(clippy::too_many_arguments)]
 fn rahmen_page(state: &AppState, sp: Sprache, wahl: Option<&str>, title: &str, body_class: &str, style_attr: &str, content: &str, scripts: &str) -> String {
-    rahmen_page_with(state, sp, wahl, title, "", body_class, style_attr, content, scripts)
+    let scripts = format!("{scripts}{}", crate::schmuck::fuer_seite(sp, &state.config.base_path));
+    rahmen_page_with(state, sp, wahl, title, "", body_class, style_attr, content, &scripts)
 }
 
 #[allow(clippy::too_many_arguments)]

@@ -6,6 +6,15 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-11-29
+
+### Added
+
+- Seasonal decoration on the start and help pages, off by default: `NEXTPAD_SCHMUCK=kalender` shows snow from the
+  first Sunday of Advent until 26 December and fireworks on 31 December and 1 January (Central European Time). CSS
+  only, with an off switch, hidden with `prefers-reduced-motion` and in print, never in the editor. YunoHost
+  package: setting “Seasonal decoration”.
+
 ## [0.25.0] - 2026-11-25
 
 ### Added

@@ -70,6 +70,14 @@ name = "NextPad"
         type = "string"
         optional = true
 
+        [main.appearance.schmuck]
+        ask.de = "Saisonschmuck"
+        ask.en = "Seasonal decoration"
+        help.de = "kalender: Schnee vom ersten Advent bis 26.12. und Feuerwerk am 31.12. und 1.1. auf Startseite und Hilfe, mit Ausschalter. Der Editor bleibt ohne."
+        help.en = "kalender: snow from the first Sunday of Advent until 26 December and fireworks on 31 December and 1 January on the start and help pages, with an off switch. The editor never shows it."
+        type = "select"
+        choices = ["aus", "kalender"]
+
     [main.addons]
     name.de = "Addons"
     name.en = "Add-ons"

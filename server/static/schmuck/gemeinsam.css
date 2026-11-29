@@ -1,0 +1,9 @@
+/* Saisonschmuck: liegt über der Seite, fängt keine Klicks und ist für Vorleseprogramme unsichtbar.
+   Wer weniger Bewegung wünscht, sieht ihn nicht. Der Schalter blendet ihn aus (WCAG 2.2.2). */
+.np-schmuck { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.np-schmuck-schalter { position: fixed; left: .75rem; bottom: .75rem; z-index: 41; display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 4px; background: #303031; color: #fff; font-size: .9rem; cursor: pointer; }
+.np-schmuck-schalter input { width: 1.1rem; height: 1.1rem; }
+.np-schmuck-schalter:focus-within { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #303031; }
+.np-schmuck-rahmen:has(input:checked) .np-schmuck { display: none; }
+@media (prefers-reduced-motion: reduce) { .np-schmuck-rahmen { display: none; } }
+@media print { .np-schmuck-rahmen { display: none; } }

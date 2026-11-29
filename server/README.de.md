@@ -34,6 +34,7 @@ Konfiguration über Umgebungsvariablen:
 | `NEXTPAD_BACKGROUND_CREDIT` | leer | Bildnachweis für `background.jpg` im Design-Verzeichnis (Hintergrund der Startseite), z. B. `Foto: Jula2812, CC BY-SA 4.0, Wikimedia Commons`; bei Bildern unter CC-Lizenz Pflicht |
 | `NEXTPAD_BACKGROUND_CREDIT_URL` | leer | Link des Bildnachweises (Dateiseite auf Commons) |
 | `NEXTPAD_HISTORY_DAYS` | `30` | so lange zeigt die Zeitleiste jeden Einzelschritt; ältere Abschnitte nur als Tagesstände (`nextpad compact`) |
+| `NEXTPAD_SCHMUCK` | leer | `kalender`: Schnee vom ersten Advent bis 26.12. und Feuerwerk am 31.12. und 1.1. auf Startseite und Hilfe, nach mitteleuropäischer Zeit, mit Ausschalter; `schnee` oder `feuerwerk` zeigt den Schmuck sofort; leer oder `aus`: kein Schmuck. Der Editor bleibt immer ohne |
 | `NEXTPAD_SITE_NAME` | leer | Betreiberangabe im Fuß der Startseite (z. B. `Medienzentrum der Hochschule Musterstadt`) |
 | `NEXTPAD_ADMINS` | leer | Mailadressen aus Moodle (mit Komma getrennt), die das Erscheinungsbild einstellen dürfen; die Moodle-Administration darf es immer |
 | `NEXTPAD_COOKIE_NAME` | `sessionID` | Name des Session-Cookies, das Moodle setzt |

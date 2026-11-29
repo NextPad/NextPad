@@ -12,4 +12,8 @@ ignore = [
     # Pad-Inhalte gehen nur als Zeichenketten in den Satz (render.rs, typst_str), eine Bibliografie wird nie geladen.
     "RUSTSEC-2026-0194",
     "RUSTSEC-2026-0195",
+    # curve25519-dalek 4.1 (über jsonwebtoken, ed25519-dalek): Rechenfehler im AVX-512-Zweig (gemeldet 29.11.2026).
+    # NextPad lässt nur RS256 zu (lti.rs), Ed25519 wird nie verwendet. Die Korrektur verlangt curve25519-dalek 5,
+    # das jsonwebtoken 11 nicht nutzt. Entfällt mit dem Wechsel auf jsonwebtoken 12.
+    "RUSTSEC-2026-0620",
 ]

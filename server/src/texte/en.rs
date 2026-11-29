@@ -69,6 +69,8 @@ pub const TEXTE: &[(&str, &str)] = &[
     ("rahmen.hilfe", "Help"),
     ("rahmen.service", "Service"),
     ("rahmen.startseite", "{produkt} start page, {einrichtung}"),
+    ("schmuck.schnee_aus", "Snow off"),
+    ("schmuck.feuerwerk_aus", "Fireworks off"),
     // Startseite
     ("start.titel", "Write together"),
     ("start.lead", "The shared writing space for study, teaching and collaboration. In the browser, without an account."),

@@ -16,6 +16,7 @@ mod passwort;
 mod pdf;
 mod qr;
 mod retention;
+mod schmuck;
 mod render;
 mod sicherung;
 mod sperre;
@@ -123,6 +124,7 @@ async fn main() -> anyhow::Result<()> {
         .route("/logout", get(web::logout_confirm).post(lti::logout))
         .route("/static/start.js", get(web::static_start))
         .route("/static/start.css", get(web::static_start_css))
+        .route("/static/schmuck.js", get(schmuck::skript))
         .route("/api", get(api::version).post(api::version))
         .route("/api/", get(api::version))
         .route("/api/{version}/{func}", get(api::call).post(api::call).layer(axum::extract::DefaultBodyLimit::max(16 << 20)))

@@ -10,6 +10,7 @@ nextpad_settings_defaults() {
     ynh_app_setting_set_default --key=free_pads_per_hour --value="20"
     ynh_app_setting_set_default --key=retention --value="off"
     ynh_app_setting_set_default --key=history_days --value="30"
+    ynh_app_setting_set_default --key=schmuck --value="aus"
     ynh_app_setting_set_default --key=site_name --value=""
     ynh_app_setting_set_default --key=footer_links --value=""
     ynh_app_setting_set_default --key=background_credit --value=""
