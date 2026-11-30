@@ -1,19 +1,9 @@
-# Bekannte Meldungen der RustSec-Datenbank, die NextPad nicht betreffen (geprüft am 26.10.2026).
+# Bekannte Meldungen der RustSec-Datenbank, die NextPad nicht betreffen (geprüft am 30.11.2026).
 # Jede neue Meldung lässt `cargo audit` und damit die CI fehlschlagen.
 [advisories]
 ignore = [
-    # rsa 0.9 (über jsonwebtoken), Marvin-Angriff: betrifft Operationen mit dem geheimen Schlüssel.
-    # NextPad prüft nur RS256-Signaturen mit dem öffentlichen Schlüssel der Moodle-Instanz. Keine Korrektur verfügbar.
-    "RUSTSEC-2023-0071",
-    # crypto-bigint 0.5 (über jsonwebtoken, p256/p384): Zeitverhalten bei Operationen mit geheimen Werten.
-    # NextPad lässt nur RS256 zu (lti.rs), elliptische Kurven werden nie verwendet.
-    "RUSTSEC-2026-0387",
     # quick-xml 0.38 (über typst, hayagriva, citationberg): Lesen von CSL-Dateien für Literaturverzeichnisse.
     # Pad-Inhalte gehen nur als Zeichenketten in den Satz (render.rs, typst_str), eine Bibliografie wird nie geladen.
     "RUSTSEC-2026-0194",
     "RUSTSEC-2026-0195",
-    # curve25519-dalek 4.1 (über jsonwebtoken, ed25519-dalek): Rechenfehler im AVX-512-Zweig (gemeldet 29.11.2026).
-    # NextPad lässt nur RS256 zu (lti.rs), Ed25519 wird nie verwendet. Die Korrektur verlangt curve25519-dalek 5,
-    # das jsonwebtoken 11 nicht nutzt. Entfällt mit dem Wechsel auf jsonwebtoken 12.
-    "RUSTSEC-2026-0620",
 ]

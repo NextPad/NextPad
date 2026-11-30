@@ -7,6 +7,8 @@ import WebSocket from 'ws'
 const [base, prefix, N0, P0, S0, G0, proc = '0'] = process.argv.slice(2)
 const N = +N0, PADS = +P0, SEC = +S0, GAP = +G0
 const wsBase = base.replace(/^http/, 'ws') + '/ws'
+// Der Server nimmt nur Verbindungen mit seinem Bündelstand an
+const bundle = (await (await fetch(`${base}/status`)).json()).bundle
 const pads = Array.from({ length: PADS }, (_, i) => `${prefix}-${i}`)
 // Pad anlegen (nur Prozess 0) bzw. öffnen; Gast-Cookie je Person über einen Seitenaufruf
 async function guestCookie(pad) {
@@ -23,7 +25,7 @@ for (let i = 0; i < N; i++) {
   const cookie = await guestCookie(pad)
   class WS extends WebSocket { constructor(u) { super(u, { headers: { Cookie: cookie, Origin: new URL(base).origin } }) } }
   const doc = new Y.Doc()
-  const prov = new WebsocketProvider(wsBase, encodeURIComponent(pad), doc, { WebSocketPolyfill: WS, disableBc: true })
+  const prov = new WebsocketProvider(wsBase, encodeURIComponent(pad), doc, { WebSocketPolyfill: WS, disableBc: true, params: { v: bundle } })
   prov.on('status', e => { if (e.status === 'connected') connected++; if (e.status === 'disconnected') closed++ })
   const frag = doc.getXmlFragment('default')
   const id = `${proc}.${i}`

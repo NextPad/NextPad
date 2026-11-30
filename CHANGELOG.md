@@ -6,6 +6,21 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-11-30
+
+### Security
+
+- jsonwebtoken 12 with curve25519-dalek 5.1 (RUSTSEC-2026-0620). NextPad only accepts RS256 and never ran the
+  affected code. Three exceptions in `server/.cargo/audit.toml` are gone.
+
+### Changed
+
+- After an update, an editor that is still open with the old bundle stops writing: the server closes its connection
+  with code 4409, the editor shows “NextPad has been updated” with a reload button and keeps the text for copying.
+  Before, such an editor could remove elements it did not know from a pad. Editors from versions before this check
+  stay disconnected until they are reloaded. Programs that use `/ws` themselves send the bundle id from `/status`
+  as `?v=`. Browser test `buendeltest`.
+
 ## [0.26.0] - 2026-11-29
 
 ### Added

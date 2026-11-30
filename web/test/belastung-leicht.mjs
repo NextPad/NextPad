@@ -9,6 +9,8 @@ import WebSocket from 'ws'
 const [base, prefix, N0, P0, S0, G0, proc = '0'] = process.argv.slice(2)
 const N = +N0, PADS = +P0, SEC = +S0, GAP = +G0
 const wsBase = base.replace(/^http/, 'ws') + '/ws'
+// Der Server nimmt nur Verbindungen mit seinem Bündelstand an
+const bundle = (await (await fetch(`${base}/status`)).json()).bundle
 const pads = Array.from({ length: PADS }, (_, i) => `${prefix}-${i}`)
 const sendTimes = new Map(); const lat = []; let open = 0, closed = 0, ready = 0
 async function guestCookie(pad) {
@@ -19,7 +21,7 @@ const clients = []
 for (let i = 0; i < N; i++) {
   const pad = pads[i % PADS]; const cookie = await guestCookie(pad)
   if (!cookie) { console.log(`[${proc}] kein Gast-Cookie für ${pad}`); continue }
-  const ws = new WebSocket(`${wsBase}/${encodeURIComponent(pad)}`, { headers: { Cookie: cookie, Origin: new URL(base).origin } })
+  const ws = new WebSocket(`${wsBase}/${encodeURIComponent(pad)}?v=${bundle}`, { headers: { Cookie: cookie, Origin: new URL(base).origin } })
   ws.binaryType = 'arraybuffer'
   const doc = new Y.Doc(); const c = { id: `${proc}.${i}`, ws, doc, ready: false }
   doc.on('update', (u, origin) => { if (origin === 'lokal' && ws.readyState === 1) { const e = encoding.createEncoder(); encoding.writeVarUint(e, 0); syncProtocol.writeUpdate(e, u); ws.send(encoding.toUint8Array(e)) } })

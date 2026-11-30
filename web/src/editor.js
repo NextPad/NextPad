@@ -287,7 +287,7 @@ const MarkdownPaste = Extension.create({
 
 const ydoc = new Y.Doc()
 const wsBase = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + cfg.basePath + '/ws'
-const provider = new WebsocketProvider(wsBase, encodeURIComponent(cfg.urlId), ydoc, { disableBc: true })
+const provider = new WebsocketProvider(wsBase, encodeURIComponent(cfg.urlId), ydoc, { disableBc: true, params: { v: cfg.bundle } })
 const remoteBatch = batchRemoteUpdates(provider)
 const myName = cfg.author.guest ? tx('gast') : (cfg.author.name || tx('gast'))
 provider.awareness.setLocalStateField('user', { name: myName, color: cfg.author.color, id: cfg.author.id, avatar: cfg.author.avatar || null })
@@ -729,6 +729,17 @@ provider.on('status', async ({ status }) => {
   if (!r || r.status !== 403 || document.getElementById('zugang-hinweis')) return
   const h = document.createElement('div'); h.id = 'zugang-hinweis'; h.className = 'leiste'; h.setAttribute('role', 'alert')
   const p = document.createElement('p'); p.textContent = tx('pw_gewechselt')
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = tx('neu_laden'); b.addEventListener('click', () => location.reload())
+  h.append(p, b); document.body.prepend(h)
+})
+// Server nach einem Update: Dieses Bündel kennt neue Elemente nicht und würde sie beim Schreiben entfernen. Der Server
+// schließt mit 4409. Der Editor verbindet sich nicht neu und nimmt keine Eingaben mehr an, der Text bleibt zum Kopieren stehen.
+provider.on('connection-close', event => {
+  if (!event || event.code !== 4409 || document.getElementById('bundle-hinweis')) return
+  provider.disconnect()
+  editor.setEditable(false)
+  const h = document.createElement('div'); h.id = 'bundle-hinweis'; h.className = 'leiste'; h.setAttribute('role', 'alert')
+  const p = document.createElement('p'); p.textContent = tx('aktualisiert')
   const b = document.createElement('button'); b.type = 'button'; b.textContent = tx('neu_laden'); b.addEventListener('click', () => location.reload())
   h.append(p, b); document.body.prepend(h)
 })

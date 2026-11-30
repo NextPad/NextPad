@@ -218,6 +218,7 @@ pub async fn page(State(state): State<Arc<AppState>>, Path(id): Path<String>, he
         "readonly": access.readonly,
         "author": { "id": aid, "name": aname, "color": color, "avatar": access.avatar, "guest": access.author.is_none() },
         "basePath": state.config.base_path,
+        "bundle": bundle_version(),
         "palette": PALETTE,
         "free": access.free,
         "pdf": PDF_SATZ,
@@ -284,12 +285,23 @@ pub fn origin_ok(state: &AppState, headers: &HeaderMap) -> bool {
     own || state.config.allowed_origins.iter().any(|o| o == origin)
 }
 
-pub async fn ws(State(state): State<Arc<AppState>>, Path(id): Path<String>, headers: HeaderMap, upgrade: WebSocketUpgrade) -> Response {
+/// Schließcode für einen Editor, dessen Bündel nicht zu diesem Server gehört. Der Editor hält dann an und bittet um Neuladen.
+pub const WS_ANDERES_BUENDEL: u16 = 4409;
+
+pub async fn ws(State(state): State<Arc<AppState>>, Path(id): Path<String>, Query(q): Query<HashMap<String, String>>, headers: HeaderMap, upgrade: WebSocketUpgrade) -> Response {
     if !origin_ok(&state, &headers) { return abgelehnt(&headers, StatusCode::FORBIDDEN, "zugang.origin"); }
     let access = match check_access(&state, &headers, &id) {
         Ok(a) => a,
         Err((s, m)) => return abgelehnt(&headers, s, m),
     };
+    // Ein Editor aus der Zeit vor einem Update kennt neue Elemente nicht und würde sie beim Schreiben aus dem Pad entfernen.
+    // Der Browser sieht den Status einer abgelehnten Anfrage nicht, deshalb erst annehmen und dann mit eigenem Code schließen.
+    // Das Zeichenbrett hat ein eigenes Bündel und kennt keine unbekannten Elemente.
+    if crate::addons::von_pad(&state, &access.pad.id).is_none() && q.get("v").map(String::as_str) != Some(bundle_version()) {
+        return upgrade.on_upgrade(|mut socket| async move {
+            let _ = socket.send(axum::extract::ws::Message::Close(Some(axum::extract::ws::CloseFrame { code: WS_ANDERES_BUENDEL, reason: "bundle".into() }))).await;
+        });
+    }
     let guard = match state.rooms.join(&access.pad.id) {
         Ok(g) => g,
         Err(e) => { tracing::error!("Pad laden: {e}"); return StatusCode::INTERNAL_SERVER_ERROR.into_response(); }
@@ -798,7 +810,7 @@ pub async fn status(State(state): State<Arc<AppState>>) -> Response {
     let (pads, groups, authors) = state.store.counts().unwrap_or((0, 0, 0));
     axum::Json(json!({
         "name": "nextpad", "version": env!("CARGO_PKG_VERSION"), "apiVersion": state.config.api_version,
-        "pads": pads, "groups": groups, "authors": authors, "loaded": state.rooms.loaded(),
+        "pads": pads, "groups": groups, "authors": authors, "loaded": state.rooms.loaded(), "bundle": bundle_version(),
     })).into_response()
 }
 

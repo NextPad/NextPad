@@ -10,6 +10,8 @@ const [G, PAD] = process.argv.slice(2)
 const W = +(process.argv[4] || 20), R = +(process.argv[5] || 300), SEC = +(process.argv[6] || 30), GAP = +(process.argv[7] || 2000)
 const base = process.env.NEXTPAD_URL || 'http://127.0.0.1:5093'
 const wsBase = base.replace(/^http/, 'ws') + '/ws'
+// Der Server nimmt nur Verbindungen mit seinem Bündelstand an
+const bundle = (await (await fetch(`${base}/status`)).json()).bundle
 const key = readFileSync(process.env.NEXTPAD_KEY_FILE, 'utf8').trim()
 const post = async (fn, p) => { const fd = new FormData(); for (const [k, v] of Object.entries({ ...p, apikey: key })) fd.append(k, v); return (await fetch(`${base}/api/1.2/${fn}`, { method: 'POST', body: fd })).json() }
 async function session(i) {
@@ -26,7 +28,7 @@ const sendTimes = new Map(); const lat = []; let readersUp = 0, disconnects = 0
 const enc = new TextEncoder()
 for (let i = 0; i < R; i++) {
   const sid = await session('r' + i)
-  const ws = new WebSocket(`${wsBase}/${encodeURIComponent(PAD)}`, { headers: { Cookie: 'sessionID=' + sid } })
+  const ws = new WebSocket(`${wsBase}/${encodeURIComponent(PAD)}?v=${bundle}`, { headers: { Cookie: 'sessionID=' + sid } })
   ws.on('open', () => readersUp++)
   ws.on('close', () => disconnects++)
   ws.on('message', buf => {
@@ -39,7 +41,7 @@ const writers = []
 for (let i = 0; i < W; i++) {
   const sid = await session('w' + i)
   class WS extends WebSocket { constructor(u) { super(u, { headers: { Cookie: 'sessionID=' + sid } }) } }
-  const doc = new Y.Doc(); const prov = new WebsocketProvider(wsBase, PAD, doc, { WebSocketPolyfill: WS, disableBc: true })
+  const doc = new Y.Doc(); const prov = new WebsocketProvider(wsBase, PAD, doc, { WebSocketPolyfill: WS, disableBc: true, params: { v: bundle } })
   writers.push({ i, doc, prov, frag: doc.getXmlFragment('default') })
 }
 await new Promise(r => setTimeout(r, 3000))

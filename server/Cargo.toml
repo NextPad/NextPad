@@ -1,6 +1,6 @@
 [package]
 name = "nextpad"
-version = "0.26.0"
+version = "0.27.0"
 authors = ["Christian-Maximilian Steier"]
 edition = "2021"
 description = "Etherpad-kompatibler Pad-Server auf Yjs/yrs für mod_etherpadlite"
@@ -34,7 +34,7 @@ base64 = "0.22"
 ipnet = "2"
 serde_urlencoded = "0.7"
 tower-http = { version = "0.7", features = ["trace"] }
-jsonwebtoken = { version = "11", default-features = false, features = ["rust_crypto"] }
+jsonwebtoken = { version = "12", default-features = false, features = ["rust_crypto"] }
 ureq = { version = "3", default-features = false, features = ["rustls"] }
 lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "rustls", "ring", "webpki-roots"] }
 typst = { version = "0.15", optional = true }
@@ -44,6 +44,8 @@ include_dir = "0.7"
 qrcode = { version = "0.14", default-features = false, features = ["svg"] }
 mimalloc = { version = "0.1.52", default-features = false }
 argon2 = "0.5"
+# OsRng für das Salz. Ohne die Angabe hing das Merkmal an einer anderen Abhängigkeit.
+password-hash = { version = "0.5", features = ["getrandom"] }
 
 [profile.release]
 lto = true

@@ -255,6 +255,7 @@ pub const TEXTE: &[(&str, &str)] = &[
     ("editor.pw_aendern_frage", "Passwort ändern? Alle anderen geben dann das neue Passwort ein, auch wer das Pad gerade offen hat."),
     ("editor.pw_gewechselt", "Das Passwort dieses Pads wurde geändert. Nach dem Neuladen lässt es sich mit dem neuen Passwort öffnen. Text, der noch nicht gespeichert ist, vorher kopieren."),
     ("editor.neu_laden", "Neu laden"),
+    ("editor.aktualisiert", "NextPad wurde aktualisiert. Dieses Fenster schreibt nicht mehr mit. Nach dem Neuladen geht es weiter. Text, der noch nicht gespeichert ist, vorher kopieren."),
     ("editor.pw_gespeichert", "Gespeichert. Alle anderen geben das Passwort beim nächsten Öffnen ein."),
     ("editor.pw_entfernt", "Passwort entfernt."),
     ("editor.pw_fehler", "Das Speichern hat nicht geklappt."),

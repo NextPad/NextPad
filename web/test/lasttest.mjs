@@ -10,6 +10,8 @@ const [G] = readFileSync(process.argv[2], 'utf8').trim().split('|')
 const N = +(process.argv[3] || 200), PADS = +(process.argv[4] || 20), SEC = +(process.argv[5] || 30), GAP = +(process.argv[6] || 500)
 const base = process.env.NEXTPAD_URL || 'http://127.0.0.1:5090'
 const wsBase = base.replace(/^http/, 'ws') + '/ws'
+// Der Server nimmt nur Verbindungen mit seinem Bündelstand an
+const bundle = (await (await fetch(`${base}/status`)).json()).bundle
 const key = readFileSync(process.env.NEXTPAD_KEY_FILE || process.env.HOME + '/.cache/nextpad-data/api-keys.txt', 'utf8').trim()
 const post = async (fn, params) => { const fd = new FormData(); for (const [k, v] of Object.entries({ ...params, apikey: key })) fd.append(k, v); return (await fetch(`${base}/api/1.2/${fn}`, { method: 'POST', body: fd })).json() }
 const pid = execSync('pgrep -x nextpad').toString().trim().split('\n')[0]
@@ -44,7 +46,7 @@ for (let i = 0; i < N; i++) {
   class WS extends WebSocket { constructor(url) { super(url, { headers: { Cookie: 'sessionID=' + sid } }) } }
   const doc = new Y.Doc()
   const pad = pads[i % PADS]
-  const prov = new WebsocketProvider(wsBase, pad, doc, { WebSocketPolyfill: WS, disableBc: true })
+  const prov = new WebsocketProvider(wsBase, pad, doc, { WebSocketPolyfill: WS, disableBc: true, params: { v: bundle } })
   prov.on('status', e => { if (e.status === 'connected') connected++ })
   const frag = doc.getXmlFragment('default')
   frag.observeDeep(events => {
