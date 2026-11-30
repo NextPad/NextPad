@@ -955,7 +955,9 @@ fn rahmen_page_with(state: &AppState, sp: Sprache, wahl: Option<&str>, title: &s
     } else {
         format!(r#"<a class="product product-link" href="{base}/">{mark}<strong>{product}</strong><span>{tagline}</span></a>"#, mark = logo_mark("brand-mark"))
     };
-    let links = footer_links(state, sp);
+    // Fuß der Einrichtung: nur ein Theme setzt den Text, im Katalog ist er leer
+    let fuss = match t("rahmen.fuss_html") { "" => String::new(), f => format!(r#"<div class="fuss-einrichtung">{f}</div>"#) };
+    let links = fuss + &footer_links(state, sp);
     let site = site_suffix(state);
     let icons = icon_links();
     format!(r##"<!doctype html><html lang="{lang}" data-base="{base}"><head><meta charset="utf-8">{icons}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>{title}</title>

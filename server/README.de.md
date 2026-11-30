@@ -139,7 +139,7 @@ Eine Einrichtung mit eigenem Corporate Design legt ihr Theme in `NEXTPAD_THEME_D
 | `logo`, `hintergrund` | Logo und Startbild, Vorgabe `logo.png` und `background.jpg` |
 | `hausschrift` | `{ "datei": "font.ttf", "familie": "…" }`: auf Seiten als `Hausschrift` geladen, im PDF mit ihrem Familiennamen für Ebene 1 |
 | `farben` | `akzent`, `akzent_dunkel` und `haus` (drei Farben) als `#rrggbb`; Ausgangswerte für `/admin/erscheinungsbild` |
-| `texte` | Ersetzte Texte je Sprache (`de`, `en`) mit Schlüsseln aus `src/texte/de.rs`; unbekannte Schlüssel ergeben eine Warnung |
+| `texte` | Ersetzte Texte je Sprache (`de`, `en`) mit Schlüsseln aus `src/texte/de.rs`; unbekannte Schlüssel ergeben eine Warnung. `rahmen.fuss_html` ist ohne Theme leer und setzt den Fuß der Einrichtung auf Startseite und Hilfe: ein Stück HTML mit den Klassen `fuss-spalten` (Raster, je Spalte ein `div` mit `h2` und `ul`), `fuss-zeichen` (Kürzel in der Hausschrift) und `fuss-schluss` (Schlusszeile). Das Aussehen bringt NextPad mit, Beispiel in `tests/theme-beispiel/theme.json` |
 | `schriften` | Ordner mit weiteren `.ttf`/`.otf` für den PDF-Satz, z. B. `["satz/schriften"]` |
 | `satzvorlagen` | Liste aus `{ "id": "standard", "name": "…", "name_en": "…", "datei": "satz/standard.typ" }`: Typst-Module für das PDF |
 | `gestaltungen` | `{ "datei": "stile/stile.json", "vorgabe": "…" }`: Absender für das PDF, `vorgabe` gilt ohne Wahl |

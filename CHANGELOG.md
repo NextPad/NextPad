@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-11-30
+
+### Added
+
+- Institution footer from the theme: the text `rahmen.fuss_html` in `theme.json` puts columns with address, links and
+  a closing line above the footer links of the start and help pages, in German and English. NextPad provides the
+  styling. Without a theme nothing changes.
+
 ## [0.27.0] - 2026-11-30
 
 ### Security

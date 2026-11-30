@@ -159,7 +159,8 @@ mod tests {
             for (k, d) in de {
                 let e = en.iter().find(|x| x.0 == *k).unwrap().1;
                 assert_eq!(platzhalter(d), platzhalter(e), "Platzhalter in {k}");
-                assert!(!d.trim().is_empty() && !e.trim().is_empty(), "leerer Text: {k}");
+                // der Fuß der Einrichtung ist ohne Theme leer
+                assert!(*k == "rahmen.fuss_html" || (!d.trim().is_empty() && !e.trim().is_empty()), "leerer Text: {k}");
             }
         }
         let alle: Vec<_> = q.iter().filter(|x| x.0 == Sprache::De).flat_map(|x| x.1.iter().map(|e| e.0)).collect();

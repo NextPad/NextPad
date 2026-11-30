@@ -15,7 +15,13 @@
   ],
   "gestaltungen": { "datei": "gestaltungen/gestaltungen.json", "vorgabe": "musterstadt" },
   "texte": {
-    "de": { "look.untertitel_frei": "Gemeinsam schreiben an der Hochschule Musterstadt" },
-    "en": { "look.untertitel_frei": "Writing together at Musterstadt University" }
+    "de": {
+      "look.untertitel_frei": "Gemeinsam schreiben an der Hochschule Musterstadt",
+      "rahmen.fuss_html": "<div class=\"fuss-spalten\"><div><p class=\"fuss-zeichen\" aria-hidden=\"true\">HM</p><p><strong>Hochschule Musterstadt</strong><br>Beispielweg 1, 12345 Musterstadt</p><ul><li><a href=\"https://example.org/impressum\">Impressum</a></li></ul></div><div><h2>Dienste</h2><ul><li><a href=\"https://example.org/lernen\">Lernplattform</a></li></ul></div></div><p class=\"fuss-schluss\">Medienzentrum</p>"
+    },
+    "en": {
+      "look.untertitel_frei": "Writing together at Musterstadt University",
+      "rahmen.fuss_html": "<div class=\"fuss-spalten\"><div><p class=\"fuss-zeichen\" aria-hidden=\"true\">HM</p><p><strong>Musterstadt University</strong><br>Beispielweg 1, 12345 Musterstadt</p><ul><li><a href=\"https://example.org/impressum\">Legal notice</a></li></ul></div><div><h2>Services</h2><ul><li><a href=\"https://example.org/lernen\">Learning platform</a></li></ul></div></div><p class=\"fuss-schluss\">Media centre</p>"
+    }
   }
 }

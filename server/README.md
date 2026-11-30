@@ -139,7 +139,7 @@ An institution with its own corporate design puts its theme into `NEXTPAD_THEME_
 | `logo`, `hintergrund` | Logo and start page image, defaults `logo.png` and `background.jpg` |
 | `hausschrift` | `{ "datei": "font.ttf", "familie": "…" }`: loaded on pages as `Hausschrift`, used in the PDF under its family name for level 1 |
 | `farben` | `akzent`, `akzent_dunkel` and `haus` (three colours) as `#rrggbb`; starting values for `/admin/erscheinungsbild` |
-| `texte` | Replaced texts per language (`de`, `en`) with keys from `src/texte/en.rs`; unknown keys log a warning |
+| `texte` | Replaced texts per language (`de`, `en`) with keys from `src/texte/en.rs`; unknown keys log a warning. `rahmen.fuss_html` is empty without a theme and sets the institution footer on the start and help pages: a piece of HTML with the classes `fuss-spalten` (grid, one `div` with `h2` and `ul` per column), `fuss-zeichen` (short name in the house typeface) and `fuss-schluss` (closing line). NextPad provides the styling, see `tests/theme-beispiel/theme.json` for an example |
 | `schriften` | Directories with further `.ttf`/`.otf` files for typesetting, e.g. `["satz/schriften"]` |
 | `satzvorlagen` | List of `{ "id": "standard", "name": "…", "name_en": "…", "datei": "satz/standard.typ" }`: Typst modules for the PDF |
 | `gestaltungen` | `{ "datei": "stile/stile.json", "vorgabe": "…" }`: senders for the PDF, `vorgabe` applies when nobody chooses |
