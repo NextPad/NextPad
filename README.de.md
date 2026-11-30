@@ -86,6 +86,18 @@ in `web/test/`.
 
 Der Code ist die maßgebliche Quelle.
 
+## Programmdateien der Releases
+
+Jedes Release trägt zwei Programmdateien für Linux x86_64, beide mit vollem Umfang samt
+PDF-Export:
+
+| Datei | Für |
+|---|---|
+| `nextpad-<version>-amd64` | Distributionen mit glibc ab 2.35 (Debian 12, Ubuntu 22.04) |
+| `nextpad-<version>-musl-amd64` | Alpine und ältere Distributionen (RHEL 8 und Verwandte); statisch mit musl gelinkt |
+
+`werkzeuge/binaries-bauen.sh` baut beide in Containern (braucht podman, Node 22 und pnpm).
+
 ## Lokal ausprobieren
 
 ```bash

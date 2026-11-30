@@ -9,7 +9,7 @@ const start = await (await fetch(base + '/', { headers: { 'accept-language': 'de
 check('Untertitel aus theme.json (de)', start.includes('Gemeinsam schreiben an der Hochschule Musterstadt'))
 const startEn = await (await fetch(base + '/', { headers: { 'accept-language': 'en' } })).text()
 check('Untertitel aus theme.json (en)', startEn.includes('Writing together at Musterstadt University'))
-check('Fuß der Einrichtung aus theme.json (de)', /<footer class="site-footer"><div class="fuss-einrichtung"><div class="fuss-spalten">.*Hochschule Musterstadt.*<h2>Dienste<\/h2>.*<p class="fuss-schluss">Medienzentrum<\/p><\/div><a href="[^"]*\/hilfe">/s.test(start))
+check('Fuß der Einrichtung aus theme.json (de)', /<footer class="site-footer"><div class="fuss-einrichtung"><div class="fuss-spalten">.*Hochschule Musterstadt.*<h2>Dienste<\/h2>.*<p class="fuss-schluss">Medienzentrum<\/p><\/div><\/footer>/s.test(start))
 check('Fuß der Einrichtung aus theme.json (en)', startEn.includes('<h2>Services</h2>') && startEn.includes('Legal notice'))
 const hilfe = await (await fetch(base + '/hilfe', { headers: { 'accept-language': 'de' } })).text()
 check('Fuß auch auf der Hilfeseite', hilfe.includes('<p class="fuss-schluss">Medienzentrum</p>'))

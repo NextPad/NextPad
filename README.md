@@ -82,6 +82,18 @@ Pilot in production at a German university since 2026-10. Load test: one pad, 10
 
 Most documentation is German. The code is the source of truth.
 
+## Release binaries
+
+Each release carries two program files for Linux x86_64, both with the full feature set
+including PDF export:
+
+| File | For |
+|---|---|
+| `nextpad-<version>-amd64` | Distributions with glibc 2.35 or newer (Debian 12, Ubuntu 22.04) |
+| `nextpad-<version>-musl-amd64` | Alpine and older distributions (RHEL 8 and relatives); statically linked with musl |
+
+`werkzeuge/binaries-bauen.sh` builds both in containers (needs podman, Node 22 and pnpm).
+
 ## Try it locally
 
 ```bash

@@ -12,7 +12,7 @@ authors:
     given-names: "Christian-Maximilian"
     orcid: "https://orcid.org/0000-0001-7946-0461"
 license: EUPL-1.2
-version: "0.27.0"
+version: "0.28.0"
 date-released: "2026-11-30"
 keywords:
   - etherpad

@@ -881,9 +881,9 @@ fn kurs_pads_block(state: &AppState, author_id: &str, sp: Sprache) -> String {
 }
 
 /// Fußzeile: Hilfe, eingestellte Links (Datenschutz, Impressum …), Einrichtung.
-fn footer_links(state: &AppState, sp: Sprache) -> String {
+fn footer_links(state: &AppState, sp: Sprache, mit_hilfe: bool) -> String {
     let base = &state.config.base_path;
-    let mut out = format!(r#"<a href="{base}/hilfe">{}</a>"#, texte::t(sp, "rahmen.hilfe"));
+    let mut out = if mit_hilfe { format!(r#"<a href="{base}/hilfe">{}</a>"#, texte::t(sp, "rahmen.hilfe")) } else { String::new() };
     for (l, u) in &state.config.footer_links {
         out.push_str(&format!(r#"<a href="{}">{}</a>"#, html_escape::encode_double_quoted_attribute(u), html_escape::encode_text(l)));
     }
@@ -930,7 +930,7 @@ pub fn page_frame(state: &AppState, sp: Sprache, wahl: Option<&str>, title: &str
 <header class="site-header"><a class="brand" href="{base}/">{mark}<strong>NextPad</strong></a><nav aria-label="{service}"><a href="{base}/hilfe">{hilfe}</a>{wahl}</nav></header>
 {content}
 <footer class="site-footer">{links}<span class="site">NextPad{site}</span></footer>
-{scripts}</body></html>"##, v = start_version(), mark = logo_mark("brand-mark"), links = footer_links(state, sp), site = site_suffix(state),
+{scripts}</body></html>"##, v = start_version(), mark = logo_mark("brand-mark"), links = footer_links(state, sp, true), site = site_suffix(state),
         lang = sp.kuerzel(), zum_inhalt = t("rahmen.zum_inhalt"), service = t("rahmen.service"), hilfe = t("rahmen.hilfe"),
         wahl = wahl.map(|p| sprachwahl(state, sp, p)).unwrap_or_default())
 }
@@ -955,17 +955,19 @@ fn rahmen_page_with(state: &AppState, sp: Sprache, wahl: Option<&str>, title: &s
     } else {
         format!(r#"<a class="product product-link" href="{base}/">{mark}<strong>{product}</strong><span>{tagline}</span></a>"#, mark = logo_mark("brand-mark"))
     };
-    // Fuß der Einrichtung: nur ein Theme setzt den Text, im Katalog ist er leer
-    let fuss = match t("rahmen.fuss_html") { "" => String::new(), f => format!(r#"<div class="fuss-einrichtung">{f}</div>"#) };
-    let links = fuss + &footer_links(state, sp);
-    let site = site_suffix(state);
+    // Fuß der Einrichtung: nur ein Theme setzt den Text, im Katalog ist er leer. Mit ihm entfällt die Zeile
+    // mit Hilfe und Namen, die Hilfe steht im Kopf. Eigene Links aus NEXTPAD_FOOTER_LINKS bleiben.
+    let fusszeile = match t("rahmen.fuss_html") {
+        "" => format!(r#"{}<span class="site">NextPad{}</span>"#, footer_links(state, sp, true), site_suffix(state)),
+        f => format!(r#"<div class="fuss-einrichtung">{f}</div>{}"#, footer_links(state, sp, false)),
+    };
     let icons = icon_links();
     format!(r##"<!doctype html><html lang="{lang}" data-base="{base}"><head><meta charset="utf-8">{icons}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>{title}</title>
 <link rel="stylesheet" href="{base}/static/start.css?v={v}">{themes}<style>@font-face{{font-family:"Hausschrift";src:url("{base}/theme/font.ttf") format("truetype");font-weight:400;font-display:swap}}</style>{css}{head}</head>
 <body class="{body_class}"{style_attr}><a class="skip-link" href="#inhalt">{zum_inhalt}</a>
 <header class="site-header">{brand}<nav aria-label="{service}"><a href="{base}/hilfe">{hilfe}</a>{wahl}</nav></header>
 {content}
-<footer class="site-footer">{links}<span class="site">NextPad{site}</span></footer>
+<footer class="site-footer">{fusszeile}</footer>
 {scripts}</body></html>"##, v = start_version(), css = look.css(), themes = themes_link(state), body_class = format!("{} {body_class}", theme_klasse(state)).trim(), lang = sp.kuerzel(), zum_inhalt = t("rahmen.zum_inhalt"), service = t("rahmen.service"), hilfe = t("rahmen.hilfe"),
         wahl = wahl.map(|p| sprachwahl(state, sp, p)).unwrap_or_default())
 }

@@ -6,6 +6,18 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.28.1] - 2026-11-30
+
+### Changed
+
+- With an institution footer from the theme, the footer line with help link and site name is gone (help stays in
+  the header) and the footer is as wide as the content.
+
+### Added
+
+- `werkzeuge/binaries-bauen.sh` builds the two release binaries (glibc and static musl). Releases carry both
+  since 0.28.0.
+
 ## [0.28.0] - 2026-11-30
 
 ### Added
