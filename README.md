@@ -92,8 +92,6 @@ including PDF export:
 | `nextpad-<version>-amd64` | Distributions with glibc 2.35 or newer (Debian 12, Ubuntu 22.04) |
 | `nextpad-<version>-musl-amd64` | Alpine and older distributions (RHEL 8 and relatives); statically linked with musl |
 
-`werkzeuge/binaries-bauen.sh` builds both in containers (needs podman, Node 22 and pnpm).
-
 ## Try it locally
 
 ```bash
