@@ -8,6 +8,8 @@ Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
 ## [Unveröffentlicht]
 
+## [0.29.0] - 2026-12-03
+
 ### Hinzugefügt
 
 - Word-Export als .docx aus dem Markdown-Export des Pads. Die Gestaltung kommt aus dem Theme

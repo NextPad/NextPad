@@ -8,6 +8,8 @@ German version: [CHANGELOG.de.md](CHANGELOG.de.md).
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-03
+
 ### Added
 
 - Word export as .docx from the pad's Markdown export. Styling comes from the theme
