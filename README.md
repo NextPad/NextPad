@@ -37,7 +37,7 @@ Besides the effort of running it, what matters most is how much attack surface i
   run with full rights inside the server process. The editor bundle for the browser is
   built with npm, but that code only runs in the browser, not on the server.
 - **Pinned and audited dependencies.** `Cargo.lock` pins every crate to an exact version;
-  a large part of them belongs to PDF typesetting with Typst. CI checks them on every push
+  a large part of them belongs to PDF typesetting with Typst. CI checks them on every push to `main`
   with `cargo audit` against the RustSec database. Reported issues that demonstrably cannot
   be reached from NextPad are listed with a reason in `server/.cargo/audit.toml`; any new
   report fails the build.

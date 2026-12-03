@@ -6,6 +6,7 @@ mod api;
 mod bausteine;
 mod config;
 mod docs;
+mod docx;
 mod ids;
 mod look;
 mod live;

@@ -19,7 +19,7 @@ NextPad brings together four tools. They pay off mostly where a group works at t
 | Taking notes together, minutes | Pad with the template “Minutes” | any | whole session | one device for writing |
 | Collecting questions or ideas, taking a poll | Idea collection | any, lectures too | 5 to 15 minutes | projector, phones |
 | Reviewing knowledge | Quiz grid | 2 to 6 teams | 15 to 30 minutes | projector, phones for the buzzer |
-| Planning processes, storyboard, mind map | Drawing board | 2 to 5 | 15 to 30 minutes | one device per group, a mouse helps |
+| Planning processes, storyboard, mind map | Whiteboard | 2 to 5 | 15 to 30 minutes | one device per group, a mouse helps |
 | Tracing a writing process | Pad with timeline | individuals or groups | 10 minutes to review | projector |
 
 For fixed groups over several sessions, the activity in [Moodle](../moodle/index.html) or [ILIAS](../ilias/index.html) is the better choice. Then each group gets its own pad, and only course members get in.
@@ -65,7 +65,7 @@ Each team writes two questions with answers for the next session in advance.
 The host collects them in the grid.
 ```
 
-**Drawing board**
+**Whiteboard**
 
 ```text
 In groups, sketch a storyboard with six scenes: shot, sound, duration.
@@ -88,6 +88,6 @@ In groups, sketch a storyboard with six scenes: shot, sound, duration.
 ## Accessibility: who might be left out
 
 - The **pad** works best for accessible collaboration. Besides the colours, the name tag at the cursor and the timeline show who wrote what.
-- The **drawing board** is hardly usable with screen readers. For mixed groups, an outline in the pad is the better choice.
+- The **whiteboard** is hardly usable with screen readers. For mixed groups, an outline in the pad is the better choice.
 - The **buzzer** rewards quick reactions. Anyone who is slower because of motor impairments or their device is at a disadvantage. Alternatives: set the countdown to 0 and let teams answer by raising hands, or let the teams take turns choosing a field.
 - The board is meant for the back rows. Anyone with low vision can open the same content on their own device.

@@ -35,17 +35,19 @@ cd server && cargo build --release # release binary with LTO, stripped
 ```
 
 `web/test/browsertests.sh` starts four servers with an empty data folder (main server,
-LTI with a simulated platform, add-on server, appearance settings) and runs the tests in
+LTI with a simulated platform, add-on server, appearance settings), then one more server per
+theme for the axe check of start page and idea collection, and runs the tests in
 `web/test/` with Playwright (Chromium): API, sync, timeline, restoring, editor, guests,
 start page, languages, idea collection, quiz, buzzer, whiteboard, LTI, add-ons. The first
 argument is the path to the program (default `server/target/debug/nextpad`); further
 arguments select single tests. Once beforehand: `pnpm exec playwright install chromium` in
-the build folder of `web/build.sh`. Every test exits with code 1 when a check fails. Load,
-accessibility and pilot tests (`belastung*`, `a11y-*`, `ltipilot`, `remotetest`) are run
-by hand.
+the build folder of `web/build.sh`. Every test exits with code 1 when a check fails. Load and
+pilot tests and the remaining accessibility tests (`belastung*`, `ltipilot`, `remotetest`,
+`a11y-*` except `a11y-start`) are run by hand.
 
-The CI (`.github/workflows/ci.yml`) builds the server and runs `cargo test`, clippy with
-`-D warnings`, `cargo audit` and the same test script. If a browser test fails, server
+The CI (`.github/workflows/ci.yml`) runs on every push to `main` and every pull request. It
+builds the server and runs `cargo test`, clippy with `-D warnings` (also without the `pdf`
+feature), `cargo audit` and the same test script. If a browser test fails, server
 logs and test output are attached to the run as the artifact `browsertests`.
 
 ## Conventions

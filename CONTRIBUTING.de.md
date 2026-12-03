@@ -35,17 +35,19 @@ cd server && cargo build --release # Freigabe-Binary mit LTO, stripped
 ```
 
 `web/test/browsertests.sh` startet vier Server mit leerem Datenbestand (Hauptserver, LTI
-mit nachgespielter Plattform, Addon-Server, Erscheinungsbild) und führt die Tests in
+mit nachgespielter Plattform, Addon-Server, Erscheinungsbild), danach je Theme einen weiteren
+für die axe-Prüfung von Startseite und Ideensammlung, und führt die Tests in
 `web/test/` mit Playwright (Chromium) aus: API, Sync, Zeitleiste, Wiederherstellen,
 Editor, Gäste, Startseite, Sprachen, Ideensammlung, Quiz, Buzzer, Zeichenbrett, LTI,
 Addons. Erstes Argument: Pfad zum Programm (Vorgabe `server/target/debug/nextpad`),
 weitere Argumente wählen einzelne Tests. Einmalig vorher: `pnpm exec playwright install
 chromium` im Bau-Verzeichnis von `web/build.sh`. Jeder Test endet mit Code 1, wenn eine
-Prüfung fehlschlägt. Last-, Barrierefreiheits- und Pilottests (`belastung*`, `a11y-*`,
-`ltipilot`, `remotetest`) laufen von Hand.
+Prüfung fehlschlägt. Last- und Pilottests und die übrigen Barrierefreiheitstests (`belastung*`,
+`ltipilot`, `remotetest`, `a11y-*` außer `a11y-start`) laufen von Hand.
 
-Die CI (`.github/workflows/ci.yml`) baut den Server, führt `cargo test`, clippy mit
-`-D warnings`, `cargo audit` und dasselbe Testskript aus. Schlägt ein Browsertest fehl,
+Die CI (`.github/workflows/ci.yml`) läuft bei jedem Push auf `main` und bei jedem Pull
+Request. Sie baut den Server und führt `cargo test`, clippy mit `-D warnings` (auch ohne das
+Feature `pdf`), `cargo audit` und dasselbe Testskript aus. Schlägt ein Browsertest fehl,
 hängen Serverprotokolle und Testausgaben als Artefakt `browsertests` am Lauf.
 
 ## Konventionen

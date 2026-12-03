@@ -22,13 +22,13 @@
 4. Die Frage erscheint. Auf den Handys erscheint der Buzzer.
 5. Wer zuerst gedrückt hat, steht groß auf dem Beamer. Eine halbe Sekunde nach dem ersten Druck steht die Reihenfolge fest.
 6. Die **Leertaste** deckt die Antwort auf.
-7. Punkte vergeben, je Team mit **Plus** oder **Minus**. Danach zeigt das Raster Punktestand und gespieltes Feld.
+7. Punkte vergeben, je Team mit dem Knopf für Plus- oder Minuspunkte (etwa **+100** oder **−100**). Danach zeigt das Raster Punktestand und gespieltes Feld.
 8. Die Taste **Z** nimmt die letzte Wertung zurück.
 9. Nach der letzten Frage erscheinen die Platzierung und die Fragen zur Nachbesprechung.
 
 ## Gut zu wissen
 
-- **Minus** lässt die Frage offen. Am Beamer steht dann „Jetzt dran“ mit dem nächsten Team.
+- Minuspunkte lassen die Frage offen. Am Beamer steht dann „Jetzt dran“ mit dem nächsten Team.
 - **Niemand, Feld schließen** beendet eine Frage ohne Wertung.
 - Liegen zwei Teams weniger als 50 ms auseinander, steht „gleichauf“ daneben.
 - **Spiel beenden** zeigt das Ergebnis jederzeit. **Neues Spiel** setzt Punkte und Felder zurück. Fragen und Teams bleiben.
@@ -39,3 +39,4 @@
 |---|---|
 | Leertaste | Antwort aufdecken |
 | Z | letzte Wertung zurücknehmen |
+| Esc | Frage schließen, zurück zum Raster |

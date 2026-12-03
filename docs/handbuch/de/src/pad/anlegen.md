@@ -105,9 +105,10 @@ Beide Browser verwalten das Pad danach. **Neuen Besitz-Link erstellen** oder **B
 
 - Ohne Passwort kann mitlesen und mitschreiben, wer den Namen oder den Link kennt. Ein Name mit Kurs und Datum ist schwerer zu erraten. Das Passwort hält Fremde fern, verschlüsselt den Inhalt aber nicht. Namen und andere persönliche Daten Dritter gehören nicht in ein solches Pad.
 - Für Kurse mit festen Gruppen eignet sich das Pad als Aktivität in [Moodle](../moodle/index.html) oder [ILIAS](../ilias/index.html). Dann kommen nur Kursmitglieder hinein.
-- Das Pad gehört dem Browser, in dem es angelegt wurde. Nur dort erscheinen **Mein Pad**, die Verlängerung, das Löschen und der Schutz. Werden die Daten dieses Browsers gelöscht, hilft nur ein vorher gesicherter Besitz-Link.
+- Das Pad gehört dem Browser, in dem es angelegt wurde. Nur dort erscheinen **Mein Pad**, die Verlängerung, das Löschen und der Schutz. Werden die Daten dieses Browsers gelöscht, hilft nur ein vorher gesicherter Besitz-Link. Wer über Moodle oder ILIAS angemeldet ist, verwaltet das Pad mit dem Konto. Ein Besitz-Link ist dann nicht nötig.
 - Wie lange ein Pad bleibt, legt der Betrieb fest. Öffnen oder Bearbeiten verlängert die Frist.
 - Unten links zeigt **Frühere Stände ansehen**, wie der Text entstanden ist. Wer das Pad angelegt hat, kann einen früheren Stand zurückholen.
+- Nach einem Update von NextPad zeigt ein noch offenes Fenster „NextPad wurde aktualisiert“. Es schreibt dann nicht mehr mit. **Neu laden** holt den neuen Stand, der Text im Pad bleibt erhalten. Text, der noch nicht gespeichert ist, vorher kopieren.
 
 ## Selbst ausprobieren
 

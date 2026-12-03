@@ -350,6 +350,13 @@ async fn export_inner(State(state): State<Arc<AppState>>, Path((id, format)): Pa
             Ok(t) => ([(header::CONTENT_TYPE, "text/markdown; charset=utf-8"), (header::CONTENT_DISPOSITION, "inline; filename=\"pad.md\"")], t).into_response(),
             Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
         },
+        "docx" => match pad_docx(&state, &access.pad.id, &id, sp).await {
+            Ok(bytes) => {
+                let name = format!("pad-{}.docx", id.chars().map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect::<String>());
+                ([(header::CONTENT_TYPE, "application/vnd.openxmlformats-officedocument.wordprocessingml.document".to_string()), (header::CONTENT_DISPOSITION, format!("attachment; filename=\"{name}\""))], bytes).into_response()
+            }
+            Err(e) => { tracing::warn!("Word-Export: {e}"); StatusCode::INTERNAL_SERVER_ERROR.into_response() }
+        },
         "pdf" if !PDF_SATZ => fehler(&headers, StatusCode::NOT_FOUND, "export.pdf_nicht_eingebaut"),
         "pdf" => match pad_pdf(&state, &access.pad.id, &id, sp).await {
             Ok(bytes) => {
@@ -1344,6 +1351,25 @@ pub async fn pad_pdf(state: &Arc<AppState>, pad_id: &str, shown_id: &str, sp: Sp
 pub async fn pad_pdf(state: &Arc<AppState>, pad_id: &str, shown_id: &str, sp: Sprache) -> anyhow::Result<Vec<u8>> {
     let md = state.rooms.markdown(pad_id).await?;
     Ok(crate::pdf::from_markdown(&format!("NextPad · Pad {shown_id}"), &md, sp))
+}
+
+/// Word-Export (.docx) eines Pads im Design des Themes; neutral ohne Theme.
+pub async fn pad_docx(state: &Arc<AppState>, pad_id: &str, shown_id: &str, sp: Sprache) -> anyhow::Result<Vec<u8>> {
+    let md = state.rooms.markdown_mit(pad_id, texte::t(sp, "export.verzeichnis")).await?;
+    let title = md.lines().map(|l| l.trim_start_matches('#').trim()).find(|l| !l.is_empty()).unwrap_or(shown_id).chars().take(80).collect::<String>();
+    let title = html_escape::decode_html_entities(&title).to_string();
+    let st = state.clone();
+    tokio::task::spawn_blocking(move || {
+        let look = crate::look::get(&st);
+        let accent = look.palette().accent;
+        let marke = !st.config.marke.name.is_empty();
+        let logo = if marke { crate::look::logo(&st).map(|(b, _)| b) } else { None };
+        let schrift = st.config.marke.word.schrift.clone().filter(|s| !s.trim().is_empty()).unwrap_or_else(|| "Arial".into());
+        let ueberschrift = st.config.marke.word.ueberschrift.clone().filter(|s| !s.trim().is_empty()).or_else(|| st.config.marke.hausschrift_familie.clone()).unwrap_or_default();
+        let masthead = marke && st.config.marke.word.masthead;
+        let stil = crate::docx::Stil { schrift, ueberschrift, akzent: Some(accent), logo, masthead, titel: title };
+        Ok(crate::docx::aus_markdown(&md, &stil))
+    }).await.map_err(|e| anyhow::anyhow!("{e}"))?
 }
 
 pub const START_CSS: &str = include_str!("../static/start.css");

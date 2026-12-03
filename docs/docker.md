@@ -90,11 +90,11 @@ The image is built without PDF typesetting (Cargo feature `pdf` off) to keep it 
 
 ## Update
 
-Back up `/config/data` first: a new version may add columns to the database when it starts.
+Back up `/config/data` first: a new version may add columns to the database when it starts. There is no published image; the update builds it again from the checked-out repository.
 
 ```bash
-docker compose -f /opt/nextpad/compose.yaml pull
-docker compose -f /opt/nextpad/compose.yaml up -d
+git pull
+docker compose up -d --build
 docker image prune -f
 ```
 

@@ -1,6 +1,6 @@
 # API-Spezifikation: Was NextPad für mod_etherpadlite nachbilden muss
 
-Stand 23.10.2026 · Quelle: Quellcode mod_etherpadlite v5.0.3 (github.com/moodlehu/moodle-mod_etherpadlite, Commit cb350cf, 23.01.2026), abgeglichen mit den Zugriffslogs des bestehenden Pad-Servers (09.07. bis 23.10.2026) · Status: Pflichtenheft für den Proof of Concept
+Stand 23.10.2026 · Quelle: Quellcode mod_etherpadlite v5.0.3 (github.com/moodlehu/moodle-mod_etherpadlite, Commit cb350cf, 23.01.2026), abgeglichen mit den Zugriffslogs des bestehenden Pad-Servers (09.07. bis 23.10.2026) · Status: Pflichtenheft für den Proof of Concept, umgesetzt; Stand der Umsetzung 0.28.1 (36 Vertragsprüfungen in `web/test/apitest.mjs`)
 
 Die Tabellen trennen, was das Plugin aufruft (Pflicht), was es nur im Client definiert (optional) und was es nie anfasst (weglassen). Fundstellen sind Datei und Zeile im Plugin-Repo.
 
@@ -10,7 +10,7 @@ Die Tabellen trennen, was das Plugin aufruft (Pflicht), was es nur im Client def
 |---|---|---|
 | Basis-URL | Einstellung `etherpadlite/url` mit Schrägstrich am Ende, z. B. `https://<pad-server>/pad/`. API unter `<url>/api`, Editor unter `<url>/p/<padID>` | client.php 75–81, view.php 92–94 |
 | Versionsabfrage | `GET <url>/api` liefert JSON `{"currentVersion": "1.2.15"}`. Das Plugin verlangt `currentVersion >= apiversion` (Einstellung, Standard `1.2`), sonst Abbruch mit `error_wrong_api_version` | client.php 225–256 |
-| Aufrufpfad | `<url>/api/<apiversion>/<Funktion>`, also mit `1.2` als Pfadsegment, nicht `1.2.15`. NextPad akzeptiert jede Version `1.2*` | client.php 164–166 |
+| Aufrufpfad | `<url>/api/<apiversion>/<Funktion>`, also mit `1.2` als Pfadsegment, nicht `1.2.15`. NextPad akzeptiert jede Version `1.*` | client.php 164–166 |
 | Authentifizierung | Parameter `apikey` in jedem Aufruf. Bei GET im Query-String, bei POST im Body (Moodle-curl sendet Formulardaten, `multipart/form-data`). NextPad akzeptiert Query, `application/x-www-form-urlencoded` und `multipart/form-data` | client.php 165–172 |
 | Antwortformat | JSON `{"code": <int>, "message": "<text>", "data": <objekt oder null>}`. `code` 0 = ok; 1 = falsche Parameter; 2 = interner Fehler; 3 = unbekannte Funktion; 4 = kein oder falscher API-Key. Das Plugin wertet nur `code == 0` als Erfolg; `data` wird zurückgegeben, alles andere ist `false` und führt in Moodle zu einer Ausnahme | client.php 38–46, 193–221 |
 | Fehlerfreundlichkeit | Antwort muss gültiges JSON sein; leere Antwort oder HTML (z. B. Login-Seite eines Reverse-Proxys) führt zu `false` | client.php 175–185 |
@@ -40,7 +40,7 @@ Zahlen in Klammern: Aufrufe in den Logs 09.07. bis 23.10.2026, zwei Moodle-Quell
 
 ## Optional: im Client definiert, vom Plugin nicht aufgerufen
 
-`createGroupIfNotExistsFor`, `listPads`, `listAllGroups`, `listPadsOfAuthor`, `getAuthorName`, `deleteSession`, `getSessionInfo`, `listSessionsOfGroup`, `listSessionsOfAuthor`, `createPad`, `getRevisionsCount`, `padUsersCount`, `getLastEdited`, `listAuthorsOfPad`, `setPublicStatus`, `getPublicStatus`, `setPassword`, `isPasswordProtected`, `padUsers`, `sendClientsMessage` (client.php 286–735). NextPad liefert für unbekannte Funktionen code 3. Sinnvoll für Betrieb und Migration sind trotzdem: `listAllPads`, `getRevisionsCount`, `getLastEdited`, `listAuthorsOfPad`, `getAttributePool` (für Exportwerkzeuge). Sie werden als zweite Stufe geführt.
+`createGroupIfNotExistsFor`, `listPads`, `listAllGroups`, `listPadsOfAuthor`, `getAuthorName`, `deleteSession`, `getSessionInfo`, `listSessionsOfGroup`, `listSessionsOfAuthor`, `createPad`, `getRevisionsCount`, `padUsersCount`, `getLastEdited`, `listAuthorsOfPad`, `setPublicStatus`, `getPublicStatus`, `setPassword`, `isPasswordProtected`, `padUsers`, `sendClientsMessage` (client.php 286–735). NextPad liefert für unbekannte Funktionen code 3. Zusätzlich umgesetzt sind `createPad`, `getAuthorName`, `deleteSession`, `getSessionInfo`, `getRevisionsCount`, `getLastEdited` und `listAllPads`; die übrigen liefern code 3. Ursprünglich als sinnvoll für Betrieb und Migration erwogen waren dazu `listAuthorsOfPad`, `getAttributePool` (für Exportwerkzeuge). Sie werden als zweite Stufe geführt.
 
 ## Kennungen
 
@@ -67,7 +67,7 @@ Pad-Kennungen aus der Migration werden unverändert übernommen, damit `etherpad
 | HttpOnly, SameSite | nicht gesetzt (PHP-Standard); Browser behandeln SameSite dann als Lax. Innerhalb derselben Site (gleiche eTLD+1) reicht das für den iframe | ebd. |
 | Was NextPad tun muss | Beim Laden von `/p/<padID>` und beim WebSocket-Aufbau das Cookie `sessionID` lesen, Session nachschlagen, Ablauf prüfen, Gruppe der Session gegen Gruppe des Pads prüfen; Autor der Session liefert Name und Farbe. Mehrere `sessionID`-Werte (durch Kommas) tolerieren, Etherpad erlaubt das | Etherpad-Semantik, nachgebildet |
 | Ohne gültige Session | Gruppenpads verweigern (HTTP 403 mit verständlicher Seite). Read-only-Kennungen `r.*` von Gruppenpads ebenfalls nur mit Session der Gruppe | Etherpad-Semantik |
-| Eigene Cookies | NextPad setzt für den Editor nur ein eigenes, HttpOnly, Secure, SameSite=Lax gesetztes Sitzungscookie, falls nötig; keine Cookies auf der Hochschuldomain | Festlegung |
+| Eigene Cookies | NextPad setzt eigene Cookies für Sprache, LTI-Anmeldung, Gäste und Pad-Zugang (Einzelheiten in `server/README.de.md`); keine Cookies auf der Hochschuldomain | Festlegung |
 
 ## iframe
 
@@ -114,8 +114,8 @@ Gruppen-Ereignisse: `group_created`, `grouping_group_assigned` legen Gruppenpads
 ## Was NextPad bewusst nicht nachbildet
 
 - Chat, Chat-API, `sendClientsMessage`.
-- Passwortgeschützte Pads, öffentliche Statusänderung (`setPassword`, `setPublicStatus`): das Plugin nutzt sie nicht.
-- Import/Export über `/p/<id>/import` und `/export/<format>` außer HTML und Text (Export als HTML und Text bleibt, für Lehrende nützlich).
+- Passwörter und öffentlicher Status über die API (`setPassword`, `setPublicStatus`): das Plugin nutzt sie nicht. Ein Pad-Passwort setzen Besitzende in der Oberfläche (`/p/<id>/passwort`).
+- Import über `/p/<id>/import`. Exportiert wird über `/p/<id>/export/<format>` als HTML, Text, Markdown, PDF und Druckansicht.
 - Die Admin-Oberfläche von Etherpad. Betrieb läuft über Konfigurationsdatei, Logs und eine kleine Statusseite ohne Login-Formular.
 
 ## Prüfverfahren

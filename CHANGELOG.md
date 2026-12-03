@@ -4,7 +4,15 @@ All notable changes to this project are documented in this file. The format is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+German version: [CHANGELOG.de.md](CHANGELOG.de.md).
+
 ## [Unreleased]
+
+### Added
+
+- Word export as .docx from the pad's Markdown export. Styling comes from the theme
+  (`word` in `theme.json`: body font, heading font, logo masthead with accent rule); without a
+  theme the export stays neutral.
 
 ## [0.28.1] - 2026-11-30
 

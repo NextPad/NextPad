@@ -39,7 +39,7 @@ Deshalb zählt neben dem Betriebsaufwand vor allem, wie viel Angriffsfläche er 
   wird zwar mit npm gebaut, dieser Code läuft aber nur im Browser, nicht auf dem Server.
 - **Feste und geprüfte Abhängigkeiten.** `Cargo.lock` legt alle Crates auf genaue
   Versionen fest; ein großer Teil davon gehört zum PDF-Satz mit Typst. Die CI prüft sie bei
-  jedem Push mit `cargo audit` gegen die RustSec-Datenbank. Gemeldete Lücken, die NextPad
+  jedem Push auf `main` mit `cargo audit` gegen die RustSec-Datenbank. Gemeldete Lücken, die NextPad
   nachweislich nicht erreichen, stehen mit Begründung in `server/.cargo/audit.toml`; jede
   neue Meldung lässt die CI fehlschlagen.
 - **Eingaben bleiben Daten.** Pad-Inhalte gehen nur als Zeichenketten in HTML, Markdown
@@ -84,7 +84,7 @@ in `web/test/`.
 | `web/README.md` | Editor-Bündel und Browsertests |
 | `packaging/nextpad_ynh/` | YunoHost-App |
 
-Der Code ist die maßgebliche Quelle.
+Die meiste Dokumentation ist deutsch. Der Code ist die maßgebliche Quelle.
 
 ## Programmdateien der Releases
 

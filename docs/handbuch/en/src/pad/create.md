@@ -46,7 +46,7 @@ In an existing pad, the **Template** list in the toolbar inserts the same outlin
 <figcaption>“Participants” holds one's own name and everyone who is in the pad.</figcaption>
 </figure>
 
-1. Tap the number at the bottom right and enter one's own name under **My name**.
+1. Tap the number at the bottom right and enter one's own name under **My name**. Without a name you are called “Guest”.
 2. Whoever created the pad sees **My pad** here: how long it is kept, **Extend by a year** and **Delete pad**.
 3. Below are all people in the pad, with their colour.
 
@@ -105,9 +105,10 @@ Both browsers then manage the pad. **Create new owner link** or **Revoke owner l
 
 - Without a password, anyone who knows the name or the link can read and write. A name with course and date is harder to guess. The password keeps strangers out but does not encrypt the content. Names and other personal data of third parties do not belong in such a pad.
 - For courses with fixed groups, the pad as an activity in [Moodle](../moodle/index.html) or [ILIAS](../ilias/index.html) is the better choice. Then only course members get in.
-- The pad belongs to the browser it was created in. **My pad**, extending, deleting and protection appear only there. If the data of this browser is cleared, only an owner link saved beforehand helps.
+- The pad belongs to the browser it was created in. **My pad**, extending, deleting and protection appear only there. If the data of this browser is cleared, only an owner link saved beforehand helps. Whoever is signed in through Moodle or ILIAS manages the pad with the account. An owner link is not needed then.
 - How long a pad is kept is set by whoever runs NextPad. Opening or editing extends the period.
 - **View earlier versions** at the bottom left shows how the text came about. Whoever created the pad can bring back an earlier version.
+- After an update of NextPad, a window that is still open shows “NextPad has been updated”. It then no longer writes to the pad. **Reload** brings the new version, the text in the pad stays. Copy any text that has not been saved yet first.
 
 ## Try it yourself
 

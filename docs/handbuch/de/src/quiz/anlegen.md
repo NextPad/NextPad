@@ -34,10 +34,10 @@ Diese Tabelle ist die aus dem Film. Sie lässt sich für Schritt 5 kopieren.
 3. Die **Teams** eintragen, durch Komma getrennt.
 4. Die **Zeit je Frage** in Sekunden eintragen. 0 heißt ohne Countdown.
 5. Die **Fragen als Tabelle** einfügen. Jede Zeile ist eine Frage: Kategorie, Punkte, Frage, Antwort.
-6. **Speichern** wählen. Das Raster steht. Die Antworten sieht nur die Leitung.
-7. Im Menü den **QR-Code** öffnen. Die Handys scannen ihn und kommen ohne Konto ins Quiz.
+6. **Speichern und neu beginnen** wählen. Das Raster steht. Die Antworten sieht nur die Leitung.
+7. Im Menü **⋯** (Weitere Funktionen) den **QR-Code** öffnen. Die Handys scannen ihn und kommen ohne Konto ins Quiz.
 
-Später ändert **Fragen bearbeiten** im Menü das Raster.
+Später ändert **Fragen bearbeiten** im Menü **⋯** das Raster.
 
 ## Zwei Wege für die Tabelle
 

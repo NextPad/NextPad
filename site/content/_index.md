@@ -72,10 +72,10 @@ cards = [
 ]
 
 inst_title = "Installieren"
-inst_text = "Drei Wege, je nach Umgebung. Die Einstellungen beschreibt <a href=\"https://github.com/NextPad/NextPad/blob/main/server/README.md\"><code>server/README.md</code></a>."
+inst_text = "Drei Wege, je nach Umgebung. Die Einstellungen beschreibt <a href=\"https://github.com/NextPad/NextPad/blob/main/server/README.de.md\"><code>server/README.md</code></a>."
 ways = [
   { title = "Binary", text = "Für Linux x86-64 aus den Releases laden und starten.", code = "<span class=\"c\"># Datenverzeichnis und Adresse</span>\nNEXTPAD_DATA=/srv/nextpad \\\nNEXTPAD_PUBLIC_URL=https://pads.example.org \\\n./nextpad", link = "releases/latest", link_text = "Zu den Releases" },
-  { title = "Container", text = "Mit docker compose nach dem Muster von linuxserver.io, Daten unter <code>./config</code>.", code = "cp .env.example .env\ndocker compose up -d --build", link = "blob/main/docs/docker.md", link_text = "Anleitung Container" },
+  { title = "Container", text = "Mit docker compose nach dem Muster von linuxserver.io, Daten unter <code>./config</code>.", code = "cp .env.example .env\ndocker compose up -d --build", link = "blob/main/docs/docker.de.md", link_text = "Anleitung Container" },
   { title = "YunoHost", text = "Als App mit Einstellungsseite für API-Schlüssel, LTI und Admins.", code = "yunohost app install \\\n  ./packaging/nextpad_ynh", link = "tree/main/packaging/nextpad_ynh", link_text = "YunoHost-Paket" },
 ]
 

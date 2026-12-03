@@ -30,6 +30,8 @@ pub struct Marke {
     pub satzvorlagen: Vec<Satzvorlage>,
     /// Absender für das PDF; gelesen von stile::laden
     pub gestaltungen: Option<Gestaltungen>,
+    /// Word-Export: Schrift, Überschriften-Schrift und Masthead
+    pub word: Word,
 }
 
 /// Datei mit den Gestaltungen (Format von `stile.json`) und Kennung der Vorgabe, wenn niemand wählt.
@@ -67,6 +69,18 @@ pub struct Farben {
     pub haus: Option<[String; 3]>,
 }
 
+/// Word-Export: Fließtext-Schrift, Überschriften-Schrift und Logo-Masthead aus `theme.json`.
+#[derive(Debug, Clone, Default, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct Word {
+    #[serde(default)]
+    pub schrift: Option<String>,
+    #[serde(default)]
+    pub ueberschrift: Option<String>,
+    #[serde(default)]
+    pub masthead: bool,
+}
+
 #[derive(Deserialize)]
 struct Datei {
     format: Option<u32>,
@@ -90,6 +104,8 @@ struct Datei {
     satzvorlagen: Vec<Satzvorlage>,
     #[serde(default)]
     gestaltungen: Option<Gestaltungen>,
+    #[serde(default)]
+    word: Word,
     /// alle übrigen Schlüssel, nur für die Warnung
     #[serde(flatten)]
     rest: BTreeMap<String, serde_json::Value>,
@@ -188,6 +204,7 @@ fn auswerten(text: &str, ordner: &Path) -> anyhow::Result<(String, Marke)> {
         schriften,
         satzvorlagen,
         gestaltungen,
+        word: d.word,
     };
     Ok((basis, marke))
 }

@@ -90,11 +90,11 @@ Das Image wird ohne PDF-Satz gebaut (Cargo-Feature `pdf` aus), damit es klein bl
 
 ## Aktualisieren
 
-Vorher `/config/data` sichern: Eine neue Fassung kann beim Start Spalten in der Datenbank ergänzen.
+Vorher `/config/data` sichern: Eine neue Fassung kann beim Start Spalten in der Datenbank ergänzen. Ein fertiges Image gibt es nicht, das Update baut es aus dem Repo neu.
 
 ```bash
-docker compose -f /opt/nextpad/compose.yaml pull
-docker compose -f /opt/nextpad/compose.yaml up -d
+git pull
+docker compose up -d --build
 docker image prune -f
 ```
 

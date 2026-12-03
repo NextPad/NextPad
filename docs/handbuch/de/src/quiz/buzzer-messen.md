@@ -18,7 +18,7 @@ Beim Buzzern zählt, wer zuerst drückt. Gewertet wird der Moment des Drückens.
 
 ## Schritte
 
-1. Im Menü des Quiz **Buzzer-Messung** öffnen.
+1. Im Menü **⋯** des Quiz **Buzzer-Messung** öffnen.
 2. Die Messseite hat einen eigenen QR-Code. Die Handys öffnen sie darüber.
 3. Auf jedem Handy **Mitmessen** tippen. Es braucht mindestens drei Handys.
 4. Die Leitung sieht, wie viele Handys mitmessen. Die Handys einige Minuten offen lassen.

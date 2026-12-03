@@ -18,7 +18,7 @@ In a buzzer round, whoever presses first wins. The moment of the press counts. T
 
 ## Steps
 
-1. Open **Buzzer measurement** from the quiz menu.
+1. Open **Buzzer measurement** from the quiz’s **⋯** menu.
 2. The measurement page has its own QR code. The phones open it with that code.
 3. Tap **Measure** on every phone. At least three phones are needed.
 4. The host sees how many phones are measuring. Keep the phones open for a few minutes.

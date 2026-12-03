@@ -34,10 +34,10 @@ This is the table from the film. It can be copied for step 5.
 3. Enter the **teams**, separated by commas.
 4. Enter the **time per question** in seconds. 0 means no countdown.
 5. Paste the **questions as a table**. Each row is one question: category, points, question, answer.
-6. Choose **Save**. The grid is ready. Only the host sees the answers.
-7. Open the **QR code** from the menu. Phones scan it and join without an account.
+6. Choose **Save and start over**. The grid is ready. Only the host sees the answers.
+7. Open the **QR code** from the **⋯** menu (More functions). Phones scan it and join without an account.
 
-Later, **Edit questions** in the menu changes the grid.
+Later, **Edit questions** in the **⋯** menu changes the grid.
 
 ## Two ways to enter the table
 

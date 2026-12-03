@@ -19,34 +19,34 @@ Configuration through environment variables:
 | `NEXTPAD_DATA` | `./data` | Data directory (SQLite `nextpad.sqlite`) |
 | `NEXTPAD_API_KEYS_FILE` | `<data>/api-keys.txt` | One key per line, at least 32 characters, optionally followed by the base URL of the matching Moodle (`<key> https://moodle.example.org`): the editor then shows Moodle profile pictures (`user/pix.php/<id>/f1.jpg`, loaded by the browser with its Moodle session) and keeps equal user IDs from different Moodles apart; `#` starts a comment |
 | `NEXTPAD_API_ALLOWED` | `127.0.0.1,::1` | Source addresses allowed for `/api/*`, addresses or networks (CIDR), comma-separated, `*` for all |
-| `NEXTPAD_TRUST_PROXY` | `false` | `true`: source address from `X-Real-IP` or the last `X-Forwarded-For` entry, but only from addresses in `NEXTPAD_TRUSTED_PROXIES` |
+| `NEXTPAD_TRUST_PROXY` | `false` | Only the exact value `true` switches it on: source address from `X-Real-IP` or the last `X-Forwarded-For` entry, but only from addresses in `NEXTPAD_TRUSTED_PROXIES` |
 | `NEXTPAD_TRUSTED_PROXIES` | `127.0.0.1,::1` | Reverse proxies whose headers count (CIDR allowed) |
 | `NEXTPAD_ALLOWED_ORIGINS` | empty | Additional allowed origins for WebSocket connections; the own host is always allowed |
 | `NEXTPAD_FRAME_ANCESTORS` | `'self'` | Value for `Content-Security-Policy: frame-ancestors` |
 | `NEXTPAD_BASE_PATH` | empty | Path prefix behind the reverse proxy, e.g. `/np` (only for links in the page; the proxy strips the prefix) |
 | `NEXTPAD_API_VERSION` | `1.2.15` | Response of `GET /api` |
-| `NEXTPAD_ALLOW_FREE_PADS` | `false` | Free pads: start page with "New pad" and pads by name, guests write without Moodle (cookie identity), `createPad` through the API |
+| `NEXTPAD_ALLOW_FREE_PADS` | `false` | Only the exact value `true` switches it on. Free pads: start page with "New pad" and pads by name, guests write without Moodle (cookie identity), `createPad` through the API |
 | `NEXTPAD_ADDONS` | all | Enabled add-ons, comma-separated from `ideen`, `quiz`, `zeichenbrett`; empty = none, unknown name = start error. Disabled: no tile, no routes, no help, no Moodle type; existing pads show a notice, their data stays and goes with the pad when it is deleted |
 | `NEXTPAD_FREE_PADS_PER_HOUR` | `20` | At most this many new free pads per source address and hour |
 | `NEXTPAD_AUTHOR_COOKIE` | `nextpad_author` | Name of the guest cookie |
 | `NEXTPAD_THEME` | `nextpad` | Look: `nextpad` (square, petrol), `rund` (rounded, Lexend), `colibris` (slightly rounded, like Etherpad), `eckig` (square, plain) or the name of a theme in `NEXTPAD_THEME_DIR` (see “Theme of your own”). Fonts ship with the program; nothing is loaded from the network. Up to 0.22 `eckig` was called `hsd`; that value still works without `theme.json` |
 | `NEXTPAD_THEME_DIR` | empty | Theme directory: `theme.json` for a theme of your own, otherwise just `logo.png`, `background.jpg` and `font.ttf`; brand and house font are deliberately not in the repository |
 | `NEXTPAD_BACKGROUND_CREDIT` | empty | Image credit for `background.jpg` in the theme directory (background of the start page), e.g. `Photo: Jula2812, CC BY-SA 4.0, Wikimedia Commons`; required for images under a CC licence |
-| `NEXTPAD_BACKGROUND_CREDIT_URL` | empty | Link of the image credit (file page on Commons) |
-| `NEXTPAD_HISTORY_DAYS` | `30` | For this long the timeline shows every single step; older parts only as daily versions (`nextpad compact`) |
+| `NEXTPAD_BACKGROUND_CREDIT_URL` | empty | Link of the image credit (file page on Commons), only `https://` addresses |
+| `NEXTPAD_HISTORY_DAYS` | `30` | For this long the timeline shows every single step; older parts only as daily versions (`nextpad compact`); at least 1 |
 | `NEXTPAD_SCHMUCK` | empty | `kalender`: snow from the first Sunday of Advent until 26 December and fireworks on 31 December and 1 January on the start and help pages, Central European Time, with an off switch; `schnee` or `feuerwerk` shows the decoration right away; empty or `aus`: no decoration. The editor never shows it |
-| `NEXTPAD_SITE_NAME` | empty | Operator shown in the footer of the start page (e.g. `Medienzentrum der Hochschule Musterstadt`) |
+| `NEXTPAD_SITE_NAME` | empty | Operator shown in the footer of the start page (e.g. `Medienzentrum der Hochschule Musterstadt`); not shown with an institution footer from the theme |
 | `NEXTPAD_ADMINS` | empty | Email addresses from Moodle (comma-separated) allowed to change the appearance; Moodle administrators always are |
 | `NEXTPAD_COOKIE_NAME` | `sessionID` | Name of the session cookie set by Moodle |
-| `NEXTPAD_PUBLIC_URL` | empty | Public address including the base path, e.g. `https://host/np`; required for LTI (redirect address) and for links in emails |
+| `NEXTPAD_PUBLIC_URL` | empty | Public address including the base path, e.g. `https://host/np`; required for LTI (redirect address, must start with `https://`) and for links in emails |
 | `NEXTPAD_LTI_FILE` | `<data>/lti-platforms.json` | Moodle instances for sign-in through LTI 1.3; without the file: no sign-in |
 | `NEXTPAD_LOGIN_COOKIE` | `nextpad_login` | Name of the sign-in cookie (14 days) |
-| `NEXTPAD_FOOTER_LINKS` | empty | Links in the footer of the start page, `Label|https://…;Label|https://…` |
+| `NEXTPAD_FOOTER_LINKS` | empty | Links in the footer of the start page, `Label|https://…;Label|https://…`; entries without an `https://` address are dropped. With an institution footer from the theme (`rahmen.fuss_html`) they stand below it |
 | `NEXTPAD_RETENTION` | `off` | Retention of free pads: `off`, `dry-run` (log only), `on` |
 | `NEXTPAD_RETENTION_DAYS` | `365` | Period without activity in days (at least 30) |
-| `NEXTPAD_NOTICE_DAYS` | `14` | Email notice this many days before |
+| `NEXTPAD_NOTICE_DAYS` | `14` | Email notice this many days before (1 to 60) |
 | `NEXTPAD_SMTP_URL` / `NEXTPAD_SMTP_URL_FILE` | empty | Outgoing mail in lettre format, e.g. `smtp://127.0.0.1:25` or `smtps://user:pass@host:465`; with credentials better as a file (systemd `LoadCredential`) |
-| `NEXTPAD_MAIL_FROM` | empty | Sender of the notices |
+| `NEXTPAD_MAIL_FROM` | empty | Sender of the notices, must contain `@` |
 | `RUST_LOG` | `info` | Log filter |
 
 ### LTI platform file
@@ -84,7 +84,7 @@ Then create an activity with this tool on the Moodle front page. Its address `mo
 
 In the course, create an "External tool" activity with this tool and enter what should be created under "Show more" › "Custom parameters":
 
-- `typ=pad`: a shared text pad (like an Etherpad group pad). Alternatively tool URL `<public>/lti/pad`.
+- `typ=pad`: a shared text pad (like an Etherpad group pad). Alternatively a tool whose target URL ends in `/lti/pad`.
 - `typ=ideen`: an idea collection (details below).
 - `typ=quiz`: a quiz grid; teachers lead, the name of the activity becomes the title.
 
@@ -92,7 +92,7 @@ At every launch NextPad remembers the address of the activity (`<moodle>/mod/lti
 
 ### Idea collection as a course activity
 
-In the course, create an "External tool" activity with this tool and enter `typ=ideen` under "Show more" › "Custom parameters". The name of the activity becomes the question of the collection. Alternatively, a separate tool entry with the tool URL `<public>/lti/ideen` points straight to the collection.
+In the course, create an "External tool" activity with this tool and enter `typ=ideen` under "Show more" › "Custom parameters". The name of the activity becomes the question of the collection. Alternatively, a separate tool entry whose target URL ends in `/lti/ideen` points straight to the collection.
 
 Each activity gets its own group with one collection. Only those who launch the activity from Moodle get in: NextPad then creates a session as with Etherpad group pads (cookie `NEXTPAD_COOKIE_NAME`, several sessions separated by commas, `SameSite=None` so the activity also works embedded). The roles Instructor, TeachingAssistant, ContentDeveloper and Administrator moderate. A course collection cannot be deleted from within NextPad and is not subject to retention.
 
@@ -103,6 +103,18 @@ NEXTPAD_RETENTION=dry-run nextpad retention-run
 ```
 
 shows which pads would be announced or deleted, without doing anything.
+
+### Command line
+
+| Command | Purpose |
+|---|---|
+| `nextpad` | Start the server |
+| `nextpad --version` | Print the version |
+| `nextpad compact` | Merge timeline steps older than `NEXTPAD_HISTORY_DAYS` into daily versions |
+| `nextpad retention-run` | Run the retention once (mode from `NEXTPAD_RETENTION`) |
+| `nextpad snapshot <target> [--quelle <db>]` | Consistent copy of the database, also while the server runs |
+| `nextpad check <file>` | Check a database copy: exit 0 fits, 3 newer than this program, 1 damaged or unreadable |
+| `nextpad import-etherpad <export-dir> [--no-history] [--only id,id]` | Import pads from an Etherpad export |
 
 ### Set the appearance
 
@@ -182,9 +194,9 @@ Senders for the PDF, such as faculties or units. The file named in `gestaltungen
 ]
 ```
 
-- `schrift` (required) is the cut of the house font for this sender, `familie` its family name. `schriften` lists further fonts.
+- Required: `id` (a–z, 0–9, `-`), `name`, `schrift` (the cut of the house font for this sender) and `familie` (its family name). `schriften` lists further fonts.
 - `fliesstext`: `arial`, `arial-fett` or `serif`. The template decides what that means in the PDF.
-- `logo` (image, width `logo_breite_mm`, 5–55) or `kuerzel` with up to four lines of `beischrift`/`beischrift_en`, not both.
+- `logo` (image, width `logo_breite_mm`, 5–55, default 38) or `kuerzel` (up to 12 characters), not both. `beischrift` and `beischrift_en` together have at most four lines of 80 characters.
 - File names refer to the list's directory, without subdirectories. Faulty entries are logged and left out.
 - In the PDF the sender arrives as `meta.absender` with `id`, `name` (in the language of the export), `familie`, `fliesstext`, `logo` (path from the theme directory or `none`), `logo_breite`, `kuerzel`, `beischrift`, `beischrift_en`. Without a choice it is the entry named in `vorgabe`.
 - In the editor NextPad sets the classes `np-vorlage-<id>` and `np-mit-absender` (only with a chosen sender) on `<body>` and the cuts as `--np-schnitt` (sender, otherwise default), `--np-schnitt-vorgabe` and `--np-fliesstext`. The theme's stylesheet decides which heading gets which cut. `/theme/stile/<id>.ttf` serves the cuts.
@@ -202,7 +214,9 @@ Both cookies contain only the language code, last a year and are `HttpOnly; Secu
 
 ## Endpoints
 
-`GET /api` (version), `GET|POST /api/1.2*/<function>` (see `docs/api-spezifikation.md`), `GET /p/<padID>` and `/p/<readOnlyID>` (editor), `GET /ws/<id>` (Yjs sync), `GET /p/<id>/export/html|txt|md|pdf|print`, `GET /p/<id>/snapshots`, `GET /p/<id>/snapshots/<ts>`, `GET /status`, `GET /static/editor.js|css|print.js`, `GET /sprache/de|en`; with free pads also `GET /` (start page), `GET /new`, `GET /open?padname=`, `POST /me` (own name), `GET /hilfe`, `GET /new?vorlage=gruppenarbeit|protokoll`, `GET /new?typ=zeichenbrett|ideen|quiz`, `GET|POST /p/<id>/ideen`, `GET /p/<id>/ideen/live` (server-sent events), `POST /p/<id>/ideen/frage`, `POST /p/<id>/ideen/<n>/stimme`, `POST /p/<id>/ideen/<n>/moderation`, `GET /p/<id>/leinwand`, `POST /p/<id>/extend` and `POST /p/<id>/delete` (owner only), `POST /p/<id>/gestaltung` (sender and document type, see Designs), `GET|POST /verlaengern` (link from the email); with LTI `GET|POST /lti/login`, `POST /lti/launch` (also launches a course activity), `GET /lti/jwks`, `POST /logout`, `GET|POST /admin/erscheinungsbild` and `POST /admin/erscheinungsbild/vorgabe` (admins only), `GET /theme/logo.png` and `/theme/background.jpg` (configured image in its own format).
+The most important ones; the full list is the router in `src/main.rs` and the add-ons.
+
+`GET /api` (version), `GET|POST /api/1.*/<function>` (see `docs/api-spezifikation.md`), `GET /p/<padID>` and `/p/<readOnlyID>` (editor), `GET /ws/<id>` (Yjs sync), `GET /p/<id>/export/html|txt|md|pdf|print`, `GET /p/<id>/snapshots`, `GET /p/<id>/snapshots/<ts>`, `GET /status`, `GET /static/editor.js|css|print.js`, `GET /sprache/de|en`; with free pads also `GET /` (start page), `GET /new`, `GET /open?padname=`, `POST /me` (own name), `GET /hilfe`, `GET /new?vorlage=gruppenarbeit|protokoll`, `GET /new?typ=zeichenbrett|ideen|quiz`, `GET|POST /p/<id>/ideen`, `GET /p/<id>/ideen/live` (server-sent events), `POST /p/<id>/ideen/frage`, `POST /p/<id>/ideen/<n>/stimme`, `POST /p/<id>/ideen/<n>/moderation`, `GET /p/<id>/leinwand`, `POST /p/<id>/extend` and `POST /p/<id>/delete` (owner only), `POST /p/<id>/gestaltung` (sender and document type, see Designs), `GET|POST /verlaengern` (link from the email); with LTI `GET|POST /lti/login`, `POST /lti/launch` (also launches a course activity), `GET /lti/jwks`, `POST /logout`, `GET|POST /admin/erscheinungsbild` and `POST /admin/erscheinungsbild/vorgabe` (admins only), `GET /theme/logo.png` and `/theme/background.jpg` (configured image in its own format).
 
 ## Structure
 
