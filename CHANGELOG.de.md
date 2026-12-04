@@ -8,6 +8,15 @@ Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
 ## [Unveröffentlicht]
 
+## [0.29.1] - 2026-12-04
+
+### Geändert
+
+- Inhaltsverzeichnis ohne den Titel des Pads: Ist die erste Überschrift die einzige der Ebene 1 und folgen ihr
+  weitere, dann ist sie der Titel des Pads. Sie steht nicht mehr im Baustein Inhaltsverzeichnis und nicht mehr in
+  den Exporten HTML, Markdown, Text, Word und PDF. Die Seitenleiste behält sie zum Springen. Pads mit mehreren
+  Überschriften der Ebene 1 bleiben, wie sie sind.
+
 ## [0.29.0] - 2026-12-03
 
 ### Hinzugefügt

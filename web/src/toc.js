@@ -12,6 +12,13 @@ export function headings(doc) {
   return out
 }
 
+// Gibt es genau eine Überschrift der Ebene 1, steht sie als erste und folgt ihr noch eine, ist sie der Titel des
+// Pads und fehlt im Baustein wie in den Exporten (server/src/bausteine.rs, titel_auslassen). Die Seitenleiste behält sie.
+export function ohneTitel(items) {
+  const titel = items.length > 1 && items[0].level === 1 && items.filter(i => i.level === 1).length === 1
+  return titel ? items.slice(1) : items
+}
+
 function jumpTo(editor, pos) {
   const dom = editor.view.nodeDOM(pos)
   if (dom instanceof Element) dom.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -50,7 +57,7 @@ export const TableOfContents = Node.create({
       const list = document.createElement('ol'); dom.append(h, list)
       let last = ''
       const refresh = () => {
-        const items = headings(editor.state.doc), key = JSON.stringify(items)
+        const items = ohneTitel(headings(editor.state.doc)), key = JSON.stringify(items)
         if (key !== last) { last = key; fillList(list, editor, items) }
       }
       editor.on('update', refresh); refresh()

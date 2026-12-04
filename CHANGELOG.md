@@ -8,6 +8,15 @@ German version: [CHANGELOG.de.md](CHANGELOG.de.md).
 
 ## [Unreleased]
 
+## [0.29.1] - 2026-12-04
+
+### Changed
+
+- Table of contents without the pad title: if the first heading is the only level-1 heading and more headings
+  follow, it is the title of the pad and no longer appears in the table of contents block, nor in the HTML,
+  Markdown, text, Word and PDF exports. The sidebar keeps it for jumping. Pads with several level-1 headings
+  are unchanged.
+
 ## [0.29.0] - 2026-12-03
 
 ### Added

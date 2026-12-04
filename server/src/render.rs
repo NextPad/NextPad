@@ -181,8 +181,9 @@ struct HtmlCtx { headings: Vec<(u8, String)>, next_heading: usize, in_table: usi
 
 fn toc_html(cx: &HtmlCtx, out: &mut String) {
     out.push_str(&format!("<nav data-type=\"toc\" class=\"toc\"><div class=\"toc-title\">{}</div><ol>", cx.toc));
-    let min = cx.headings.iter().map(|h| h.0).min().unwrap_or(1);
-    for (i, (level, text)) in cx.headings.iter().enumerate() {
+    let weg = crate::bausteine::titel_auslassen(&cx.headings);
+    let min = cx.headings[weg..].iter().map(|h| h.0).min().unwrap_or(1);
+    for (i, (level, text)) in cx.headings.iter().enumerate().skip(weg) {
         out.push_str(&format!("<li class=\"lvl{}\"><a href=\"#abschnitt-{}\">{}</a></li>", level - min + 1, i + 1, esc(text)));
     }
     out.push_str("</ol></nav>\n");
@@ -352,6 +353,7 @@ fn node_text<T: ReadTxn>(txn: &T, toc: &str, node: &XmlOut, out: &mut String, de
                 "tableOfContents" => {
                     out.push_str(toc); out.push('\n');
                     let hs = doc_headings(txn);
+                    let hs = &hs[crate::bausteine::titel_auslassen(&hs)..];
                     let min = hs.iter().map(|h| h.0).min().unwrap_or(1);
                     for (l, t) in hs { out.push_str(&format!("{}- {t}\n", "  ".repeat((l - min) as usize))); }
                 }
@@ -490,6 +492,7 @@ fn block_md<T: ReadTxn>(txn: &T, toc: &str, node: &XmlOut, out: &mut String, dep
         "tableOfContents" => {
             let hs = doc_headings(txn);
             if hs.is_empty() { return; }
+            let hs = &hs[crate::bausteine::titel_auslassen(&hs)..];
             out.push_str(&format!("**{toc}**\n\n"));
             let min = hs.iter().map(|h| h.0).min().unwrap_or(1);
             for (l, t) in hs { out.push_str(&format!("{}- {}\n", "  ".repeat((l - min) as usize), t.replace('&', "&amp;").replace('<', "&lt;"))); }
@@ -702,7 +705,12 @@ fn block_typst<T: ReadTxn>(txn: &T, toc: &str, node: &XmlOut, out: &mut String, 
             if quer || ungeteilt { out.push_str("]\n\n"); }
         }
         "tableOfContents" => {
-            if !doc_headings(txn).is_empty() { out.push_str(&format!("#outline(title: [#{}], depth: 4)\n\n", typst_str(toc))); }
+            let hs = doc_headings(txn);
+            if !hs.is_empty() {
+                // Ziel ausdrücklich, damit eine Satzvorlage mit eigener Regel dieselbe Auswahl bekommt
+                let ziel = if crate::bausteine::titel_auslassen(&hs) == 1 { "heading.where(level: 2).or(heading.where(level: 3)).or(heading.where(level: 4))" } else { "heading.where(outlined: true)" };
+                out.push_str(&format!("#outline(title: [#{}], target: {ziel}, depth: 4)\n\n", typst_str(toc)));
+            }
         }
         _ => { let body = inline_typst(txn, el, 0); if !body.is_empty() { out.push_str(&body); out.push_str("\n\n"); } }
     }
@@ -1313,7 +1321,7 @@ mod tests {
         assert!(html.contains("<p>Idee A ") && html.contains("</span> gut</p>"), "Text um die Bewertung bleibt: {html}");
         let md = to_markdown(&txn, &frag);
         assert!(md.contains("| Name | Wert \\| Einheit |\n| --- | --- |\n| Tee | 3 |\n| nur eine |  |"), "{md}");
-        assert!(md.contains("**Inhaltsverzeichnis**\n\n- Planung\n  - Zahlen &amp; Fakten"), "{md}");
+        assert!(md.contains("**Inhaltsverzeichnis**\n\n- Zahlen &amp; Fakten\n"), "einziger Titel fehlt im Verzeichnis: {md}");
         assert!(md.contains("Idee A 👍 2 · 👎 1 gut"), "{md}");
         let text = to_text(&txn, &frag);
         assert!(text.contains("Name | Wert | Einheit\nTee | 3\n"), "{text}");
@@ -1325,6 +1333,35 @@ mod tests {
         }
     }
 
+    /// Ein einzelner Titel der Ebene 1 fehlt in jedem Export im Verzeichnis, zwei Ebene-1-Überschriften bleiben.
+    #[test]
+    fn verzeichnis_ohne_einzelnen_titel() {
+        let exporte = |html: &str| {
+            let doc = Doc::new();
+            let frag = doc.get_or_insert_xml_fragment(FRAGMENT);
+            { let mut txn = doc.transact_mut(); set_html(&mut txn, &frag, &format!("<html><body>{html}</body></html>")); }
+            let txn = doc.transact();
+            (to_html(&txn, &frag), to_markdown(&txn, &frag), to_text(&txn, &frag), {
+                #[cfg(feature = "pdf")] { to_typst(&txn, &frag) }
+                #[cfg(not(feature = "pdf"))] { String::new() }
+            })
+        };
+        let (html, md, text, _typ) = exporte(r#"<h1>Titel</h1><nav data-type="toc"></nav><h2>Eins</h2><h3>Eins a</h3><h2>Zwei</h2>"#);
+        assert!(!html.contains(r##"href="#abschnitt-1""##) && html.contains(r##"<li class="lvl1"><a href="#abschnitt-2">Eins</a>"##) && html.contains(r##"<li class="lvl2"><a href="#abschnitt-3">"##), "{html}");
+        assert!(md.contains("**Inhaltsverzeichnis**\n\n- Eins\n  - Eins a\n- Zwei\n"), "{md}");
+        assert!(text.contains("Inhaltsverzeichnis\n- Eins\n  - Eins a\n- Zwei\n"), "{text}");
+        #[cfg(feature = "pdf")]
+        assert!(_typ.contains("target: heading.where(level: 2).or("), "{_typ}");
+        let (html, md, _, _typ) = exporte(r#"<h1>Teil A</h1><nav data-type="toc"></nav><h2>Eins</h2><h1>Teil B</h1>"#);
+        assert!(html.contains(r##"href="#abschnitt-1">Teil A"##) && md.contains("- Teil A\n  - Eins\n- Teil B"), "{md}");
+        #[cfg(feature = "pdf")]
+        assert!(_typ.contains("target: heading.where(outlined: true)"), "{_typ}");
+        let (_, md, _, _) = exporte(r#"<h1>Nur Titel</h1><nav data-type="toc"></nav>"#);
+        assert!(md.contains("**Inhaltsverzeichnis**\n\n- Nur Titel"), "nur ein Titel bleibt stehen: {md}");
+        let (_, md, _, _) = exporte(r#"<h2>Vorweg</h2><h1>Titel</h1><nav data-type="toc"></nav><h2>Eins</h2>"#);
+        assert!(md.contains("- Vorweg") && md.contains("- Titel"), "Titel nicht vorn: bleibt {md}");
+    }
+
     #[test]
     fn verzeichnis_in_der_sprache_des_exports() {
         let doc = pad();
@@ -1332,7 +1369,7 @@ mod tests {
         let txn = doc.transact();
         let toc = "Table of contents";
         assert!(to_html_mit(&txn, &frag, toc).contains(r#"<div class="toc-title">Table of contents</div>"#));
-        assert!(to_markdown_mit(&txn, &frag, toc).contains("**Table of contents**\n\n- Planung"));
+        assert!(to_markdown_mit(&txn, &frag, toc).contains("**Table of contents**\n\n- Zahlen"));
         assert!(to_text_mit(&txn, &frag, toc).contains("Table of contents\n"));
         #[cfg(feature = "pdf")]
         {

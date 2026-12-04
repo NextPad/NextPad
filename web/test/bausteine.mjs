@@ -59,10 +59,10 @@ ok('Seitenleiste listet die Überschriften', JSON.stringify(side) === JSON.strin
 await A.evaluate(() => window.nextpad.editor.commands.focus('start'))
 await A.click('#tocbar .toc-insert'); await A.waitForTimeout(300)
 await B.waitForSelector('.ProseMirror nav.toc li a')
-ok('Baustein erscheint bei B mit Überschriften', (await B.$$eval('.ProseMirror nav.toc li a', as => as.length)) === 3)
+ok('Baustein erscheint bei B ohne den einzelnen Titel', JSON.stringify(await B.$$eval('.ProseMirror nav.toc li a', as => as.map(a => a.textContent))) === JSON.stringify(['Ideen', 'Termine']))
 await B.evaluate(() => window.nextpad.editor.commands.focus('end')); await B.keyboard.press('Enter'); await B.keyboard.type('Fazit')
 await B.evaluate(() => window.nextpad.editor.chain().setHeading({ level: 2 }).run()); await A.waitForTimeout(500)
-ok('neue Überschrift erscheint im Baustein und in der Seitenleiste', (await A.$$eval('.ProseMirror nav.toc li a', as => as.length)) === 4 && (await A.$$eval('#tocbar li a', as => as.length)) === 4)
+ok('neue Überschrift erscheint im Baustein und in der Seitenleiste', (await A.$$eval('.ProseMirror nav.toc li a', as => as.length)) === 3 && (await A.$$eval('#tocbar li a', as => as.length)) === 4)
 if (shots) { await A.screenshot({ path: shots + '/hell.png' }); await A.click('button[title="Dunkler Modus ein/aus"]'); await A.waitForTimeout(200); await A.screenshot({ path: shots + '/dunkel.png' }); await A.click('button[title="Dunkler Modus ein/aus"]'); await A.setViewportSize({ width: 420, height: 800 }); await A.waitForTimeout(200); await A.screenshot({ path: shots + '/schmal.png' }); await A.setViewportSize({ width: 1400, height: 900 }) }
 
 // Export vom Server
@@ -71,7 +71,7 @@ const exp = async fmt => (await fetch(`${base}/p/${encodeURIComponent(P)}/export
 const md = await (await exp('md')).text()
 ok('Markdown-Export: Tabelle', md.includes('| Idee | Aufwand |\n| --- | --- |\n| Exkursion | hoch |'))
 ok('Markdown-Export: Bewertung', md.includes('Vorschlag Exkursion 👍 1 · 👎 0'))
-ok('Markdown-Export: Inhaltsverzeichnis', md.includes('**Inhaltsverzeichnis**') && md.includes('  - Fazit'))
+ok('Markdown-Export: Inhaltsverzeichnis', md.includes('**Inhaltsverzeichnis**\n\n- Ideen\n- Termine\n- Fazit\n'))
 const html = await (await exp('html')).text()
 ok('HTML-Export: Sprungmarken und Stimmen', html.includes('href="#abschnitt-4"') && /data-votes="[^"]+:1"/.test(html))
 const pdf = await exp('pdf')

@@ -76,6 +76,13 @@ pub fn headings<T: ReadTxn>(txn: &T, frag: &XmlFragmentRef) -> Vec<(u8, String)>
     out
 }
 
+/// Gibt es genau eine Überschrift der Ebene 1, steht sie als erste und folgt ihr noch eine, dann ist sie der Titel
+/// des Pads und gehört nicht ins Inhaltsverzeichnis. Liefert, wie viele Einträge vorn wegfallen (0 oder 1).
+/// Dieselbe Regel steht in web/src/toc.js.
+pub fn titel_auslassen(hs: &[(u8, String)]) -> usize {
+    usize::from(hs.len() > 1 && hs[0].0 == 1 && hs.iter().filter(|h| h.0 == 1).count() == 1)
+}
+
 /// Reiner Text eines Elements (ohne Marks), auch aus verschachtelten Inline-Knoten.
 pub fn plain_text<T: ReadTxn>(txn: &T, el: &XmlElementRef) -> String {
     let mut out = String::new();
