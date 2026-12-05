@@ -5,6 +5,7 @@
 # Erste Schritte
 
 - [Ein Pad anlegen](pad/anlegen.md)
+- [Text gliedern und ergänzen](pad/bausteine.md)
 
 # Einsatzszenarien
 

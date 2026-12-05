@@ -53,13 +53,13 @@ In an existing pad, the **Template** list in the **Insert** menu inserts the sam
 ## Share and save
 
 <figure class="np-bild">
-<img src="../medien/pad-teilen.png" alt="Open menu Share and export at the bottom left. Marked are the button Share and export, the entry Copy link and the list of export formats HTML, Markdown, Text, PDF and Print." width="1280" height="800" loading="lazy">
+<img src="../medien/pad-teilen.png" alt="Open menu Share and export at the bottom left. Marked are the button Share and export, the entry Copy link and the list of export formats HTML, Markdown, Word, Text, PDF and Print." width="1280" height="800" loading="lazy">
 <figcaption>Whoever opens the link writes along. The result can be saved in five formats.</figcaption>
 </figure>
 
 1. Open **Share and export** at the bottom left.
 2. Choose **Copy link** and pass the link on, for example in the chat of a video conference or in an email to the group. On a phone there is also **Share via device**.
-3. Under **Export this pad**, save the text as HTML, Markdown, plain text or PDF, or print it.
+3. Under **Export this pad**, save the text as HTML, Markdown, Word, plain text or PDF, or print it.
 
 ## Insert code
 

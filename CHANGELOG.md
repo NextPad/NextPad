@@ -8,6 +8,19 @@ German version: [CHANGELOG.de.md](CHANGELOG.de.md).
 
 ## [Unreleased]
 
+## [0.30.1] - 2026-12-05
+
+### Added
+
+- Manual: chapter “Structure and extend the text” on tables, task list, rating, table of contents, Markdown, page
+  break, format, sender and document type, and earlier versions. The pictures of the chapter “Create a pad” show the
+  new toolbar.
+
+### Fixed
+
+- The lock next to the number of participants also appeared on pads without a password. It now appears only with a
+  password.
+
 ## [0.30.0] - 2026-12-05
 
 ### Changed

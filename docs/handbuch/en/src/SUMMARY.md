@@ -5,6 +5,7 @@
 # Getting started
 
 - [Create a pad](pad/create.md)
+- [Structure and extend the text](pad/blocks.md)
 
 # Teaching scenarios
 

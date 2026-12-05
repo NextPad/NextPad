@@ -53,13 +53,13 @@ In einem bestehenden Pad fügt die Liste **Vorlage** im Menü **Einfügen** dies
 ## Teilen und sichern
 
 <figure class="np-bild">
-<img src="../medien/pad-teilen.png" alt="Geöffnetes Menü Teilen und exportieren unten links. Markiert sind der Knopf Teilen und exportieren, der Eintrag Link kopieren und die Liste der Exportformate HTML, Markdown, Text, PDF und Drucken." width="1280" height="800" loading="lazy">
+<img src="../medien/pad-teilen.png" alt="Geöffnetes Menü Teilen und exportieren unten links. Markiert sind der Knopf Teilen und exportieren, der Eintrag Link kopieren und die Liste der Exportformate HTML, Markdown, Word, Text, PDF und Drucken." width="1280" height="800" loading="lazy">
 <figcaption>Wer den Link öffnet, schreibt mit. Das Ergebnis lässt sich in fünf Formaten sichern.</figcaption>
 </figure>
 
 1. Unten links **Teilen und exportieren** öffnen.
 2. **Link kopieren** wählen und den Link weitergeben, etwa im Chat einer Videokonferenz oder in einer Mail an die Gruppe. Auf dem Telefon gibt es zusätzlich **Über das Gerät teilen**.
-3. Unter **Aktuelles Pad exportieren** den Text als HTML, Markdown, reinen Text oder PDF sichern oder drucken.
+3. Unter **Aktuelles Pad exportieren** den Text als HTML, Markdown, Word, reinen Text oder PDF sichern oder drucken.
 
 ## Code einfügen
 

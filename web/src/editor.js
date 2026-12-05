@@ -639,7 +639,8 @@ function renderStatus() {
   provider.awareness.getStates().forEach(s => { if (s.user) users.push(s.user) })
   conn.textContent = provider.wsconnected ? tx('verbunden') : tx('getrennt'); conn.className = 'conn ' + (provider.wsconnected ? 'ok' : 'warn')
   usersBtn.querySelector('.count').textContent = String(users.length)
-  usersBtn.querySelector('.schloss').hidden = !cfg.passwort
+  // SVG kennt die Eigenschaft hidden nicht, deshalb das Attribut und eine Regel im Stylesheet
+  usersBtn.querySelector('.schloss').toggleAttribute('hidden', !cfg.passwort)
   usersPopup.innerHTML = `<h2>${tx('teilnehmende')}</h2>`
   if (cfg.free && !cfg.readonly && !cfg.login) {
     const row = document.createElement('div'); row.className = 'me'

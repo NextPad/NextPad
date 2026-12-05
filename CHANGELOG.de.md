@@ -8,6 +8,18 @@ Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
 ## [Unveröffentlicht]
 
+## [0.30.1] - 2026-12-05
+
+### Hinzugefügt
+
+- Handbuch: Kapitel „Text gliedern und ergänzen“ zu Tabellen, Aufgabenliste, Bewertung, Inhaltsverzeichnis, Markdown,
+  Seitenumbruch, Format, Absender und Dokumentart und zu früheren Ständen. Die Bilder des Kapitels „Ein Pad anlegen“
+  zeigen die neue Werkzeugleiste.
+
+### Behoben
+
+- Das Schloss neben der Personenzahl erschien auch bei Pads ohne Passwort. Es erscheint jetzt nur noch mit Passwort.
+
 ## [0.30.0] - 2026-12-05
 
 ### Geändert

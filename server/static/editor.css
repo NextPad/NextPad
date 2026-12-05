@@ -128,7 +128,7 @@ body { font-family: Quicksand, Cantarell, "Open Sans", "Helvetica Neue", sans-se
 .popup .owner details.besitz[open] summary::before { content: "▾"; }
 .popup .owner .schutz label.zeigen { display: flex; align-items: center; gap: 6px; min-height: 32px; margin: 0 0 6px; }
 .popup .owner .schutz label.zeigen input { width: auto; min-height: 0; margin: 0; }
-.users .schloss { margin-left: 3px; vertical-align: -1px; }
+.users .schloss { margin-left: 3px; vertical-align: -1px; } .users .schloss[hidden] { display: none; }
 .leiste { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px max(16px, env(safe-area-inset-left, 0px)); background: var(--super-light); color: inherit; border-bottom: 2px solid var(--middle); }
 .leiste p { margin: 0; flex: 1 1 20em; }
 .leiste button { font: inherit; min-height: 44px; padding: 6px 14px; border: 1px solid var(--middle); background: var(--light); color: inherit; cursor: pointer; border-radius: 3px; }
