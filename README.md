@@ -70,6 +70,15 @@ the list of allowed addresses remain the operator's job.
 Pilot in production at a German university since 2026-10. Load test: one pad, 100 people,
 400 inputs/s, median around 50 ms, p99 under 80 ms. The load tests are in `web/test/`.
 
+Since 1.0 the public interface is fixed. It changes incompatibly only with 2.0:
+
+- the Etherpad API as described in `docs/api-spezifikation.md`, with error codes and paths
+- the LTI 1.3 endpoints and start parameters
+- the addresses of pads, read-only ids and exports
+- the environment variables `NEXTPAD_*` with their defaults
+- the format of the theme directory
+- the database: migrations only forward. An update within 1.x needs nothing beyond the backup.
+
 ## Documentation
 
 | File | Content |

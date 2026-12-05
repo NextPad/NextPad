@@ -8,6 +8,16 @@ Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
 ## [Unveröffentlicht]
 
+## [1.0.0] - 2026-12-05
+
+Erste stabile Version. Der Code entspricht 0.30.1.
+
+### Geändert
+
+- Die öffentliche Schnittstelle ist festgelegt und ändert sich erst mit 2.0 unverträglich: Etherpad-API,
+  LTI-1.3-Endpunkte und Startparameter, Adressen von Pads, Lese-Kennungen und Exporten, Umgebungsvariablen
+  `NEXTPAD_*`, Format des Theme-Ordners. Migrationen der Datenbank gehen nur vorwärts. Die Liste steht im README.
+
 ## [0.30.1] - 2026-12-05
 
 ### Hinzugefügt

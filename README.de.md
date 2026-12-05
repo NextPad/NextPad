@@ -74,6 +74,15 @@ Pilot seit 2026-10 im Produktivbetrieb an einer deutschen Hochschule. Belastungs
 Pad, 100 Personen, 400 Eingaben/s, Median um 50 ms, p99 unter 80 ms. Die Lasttests liegen
 in `web/test/`.
 
+Seit 1.0 ist die öffentliche Schnittstelle festgelegt. Sie ändert sich erst mit 2.0 unverträglich:
+
+- die Etherpad-API nach `docs/api-spezifikation.md`, mit Fehlercodes und Pfaden
+- die LTI-1.3-Endpunkte und Startparameter
+- die Adressen von Pads, Lese-Kennungen und Exporten
+- die Umgebungsvariablen `NEXTPAD_*` mit ihren Vorgaben
+- das Format des Theme-Ordners
+- die Datenbank: Migrationen nur vorwärts. Ein Update innerhalb von 1.x braucht außer der Sicherung keinen Handgriff.
+
 ## Dokumentation
 
 | Datei | Inhalt |

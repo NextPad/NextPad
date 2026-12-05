@@ -8,6 +8,16 @@ German version: [CHANGELOG.de.md](CHANGELOG.de.md).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
+First stable version. The code is the same as 0.30.1.
+
+### Changed
+
+- The public interface is fixed and changes incompatibly only with 2.0: Etherpad API, LTI 1.3 endpoints and start
+  parameters, addresses of pads, read-only ids and exports, environment variables `NEXTPAD_*`, format of the theme
+  directory. Database migrations only go forward. The list is in the README.
+
 ## [0.30.1] - 2026-12-05
 
 ### Added
