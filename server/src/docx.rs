@@ -196,7 +196,7 @@ fn parse_markdown(md: &str) -> Vec<Blk> {
             let mut inner = String::new();
             while i < n {
                 let l = lines[i];
-                if l.starts_with("> ") { inner.push_str(&l[2..]); inner.push('\n'); }
+                if let Some(rest) = l.strip_prefix("> ") { inner.push_str(rest); inner.push('\n'); }
                 else if l == ">" { inner.push('\n'); }
                 else { break; }
                 i += 1;
