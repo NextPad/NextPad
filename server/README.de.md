@@ -176,7 +176,7 @@ Eine Satzvorlage ist ein Typst-Modul mit einer Funktion `vorlage`:
 `meta` enthält `titel`, `kopf`, `fuss`, `datum`, `produkt`, `akzent` (`#rrggbb`), `rahmen` (Layout mit Logo und Akzentlinie), `logo` (Pfad oder `none`), `hausschrift` (Familienname oder `none`), `sprache`, `region`, `seite` und `von` (für „Seite 1 von 3“), dazu `absender` (siehe unten, sonst `none`).
 
 - Eingebaut ist nur die neutrale Vorlage `standard`. Eine Vorlage des Themes mit der Kennung `standard` ersetzt sie.
-- Jede Vorlage, die die Probe besteht, ist eine Dokumentart. Wer ein Textpad bearbeiten darf, wählt sie in der Werkzeugleiste; sie gilt für alle PDFs des Pads. Ohne Wahl gilt `standard`, ebenso wenn die gewählte Vorlage ausfällt.
+- Jede Vorlage, die die Probe besteht, ist eine Dokumentart. Wer ein Textpad bearbeiten darf, wählt sie im Menü „Teilen und exportieren“; sie gilt für alle PDFs des Pads. Ohne Wahl gilt `standard`, ebenso wenn die gewählte Vorlage ausfällt.
 - Tabellen ruft der Inhalt über `np-linie(n, kopf)` (Linien, Wert für `stroke`), `np-kopf(kopf)` (Füllung, Wert für `fill`) und `np-quer(inhalt)` (breite Tabellen) auf. Definiert die Vorlage eine davon, gilt ihre; sonst Gitter mit grauem Kopf und Querseite.
 - Typst sieht nur den Theme-Ordner, lesend. Pfade in der Vorlage gelten relativ zur Vorlage, mit führendem `/` ab dem Theme-Ordner. Pakete aus dem Netz gibt es nicht.
 - Schriften: die eingebauten (Liberation Sans und Mono, Noto Emoji), alle `.ttf`/`.otf` direkt im Theme-Ordner und in den Ordnern aus `schriften`.

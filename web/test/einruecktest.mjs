@@ -34,7 +34,7 @@ const pad = await page.evaluate(() => getComputedStyle(document.querySelectorAll
 check('eingerückt um 2em', pad === '30px', pad)
 await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab')
 check('Tab, dann Umschalt+Tab: Stufe 1', await indents() === '0,1', await indents())
-await page.click('button[title^="Einrücken"]')
+await page.click('button.tbmenu-knopf:has-text("Format")'); await page.click('button[title^="Einrücken"]')
 check('Knopf Einrücken: Stufe 2', await indents() === '0,2', await indents())
 await page.click('button[title^="Ausrücken"]'); await page.click('button[title^="Ausrücken"]'); await page.click('button[title^="Ausrücken"]')
 check('Ausrücken geht nicht unter 0', await indents() === '0,0', await indents())

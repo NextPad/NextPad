@@ -25,7 +25,7 @@ Ein Pad ist ein Text, an dem mehrere Personen gleichzeitig schreiben. Alle sehen
 2. **Öffnen oder anlegen** wählen. Gibt es das Pad schon, öffnet es sich. Sonst legt NextPad ein neues, leeres Pad an.
 
 Ohne Namen entsteht ein Pad mit Zufallsnamen. Die Vorlagen unter **Mit Vorlage beginnen** bringen eine Gliederung für Gruppenarbeit oder Protokoll mit.
-In einem bestehenden Pad fügt die Liste **Vorlage** in der Werkzeugleiste dieselben Gliederungen an der Cursorstelle ein.
+In einem bestehenden Pad fügt die Liste **Vorlage** im Menü **Einfügen** dieselben Gliederungen an der Cursorstelle ein.
 
 ## Gemeinsam schreiben
 
@@ -34,8 +34,8 @@ In einem bestehenden Pad fügt die Liste **Vorlage** in der Werkzeugleiste diese
 <figcaption>Jede Person schreibt in ihrer Farbe. Das Namensschild zeigt, wo jemand gerade schreibt.</figcaption>
 </figure>
 
-1. Die **Werkzeugleiste** formatiert den Text: Listen, Einrücken, Rückgängig, Schriftgröße, Farbe, Ausrichtung und unter **Stil** Überschriften.
-2. Das **Auge** blendet die Autorenfarben aus und wieder ein.
+1. Die **Werkzeugleiste** formatiert den Text: fett und kursiv, unter **Stil** Überschriften, Listen, Link, Tabelle und Rückgängig. Schriftgröße, Farbe, Ausrichtung und Einrücken stehen im Menü **Format**. Markdown, Bewertung, Seitenumbruch und Vorlage stehen im Menü **Einfügen**.
+2. Das **Auge** rechts in der Leiste blendet die Autorenfarben aus und wieder ein.
 3. Was eine andere Person schreibt, erscheint sofort in ihrer Farbe. Hier hat Jonas Weber den letzten Punkt ergänzt.
 4. Die Zahl unten rechts zeigt, wie viele gerade im Pad sind.
 

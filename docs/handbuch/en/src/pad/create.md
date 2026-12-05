@@ -25,7 +25,7 @@ A pad is a text that several people write at the same time. Everyone sees the ch
 2. Choose **Open or create**. If the pad exists, it opens. Otherwise NextPad creates a new, empty pad.
 
 Without a name, a pad with a random name is created. The templates under **Start from a template** come with an outline for group work or minutes.
-In an existing pad, the **Template** list in the toolbar inserts the same outlines at the cursor.
+In an existing pad, the **Template** list in the **Insert** menu inserts the same outlines at the cursor.
 
 ## Write together
 
@@ -34,8 +34,8 @@ In an existing pad, the **Template** list in the toolbar inserts the same outlin
 <figcaption>Each person writes in their own colour. The name tag shows where someone is writing.</figcaption>
 </figure>
 
-1. The **toolbar** formats the text: lists, indent, undo, font size, colour, alignment and headings under **Style**.
-2. The **eye** hides and shows the author colours.
+1. The **toolbar** formats the text: bold and italic, headings under **Style**, lists, link, table and undo. Font size, colour, alignment and indent are in the **Format** menu. Markdown, rating, page break and template are in the **Insert** menu.
+2. The **eye** on the right of the toolbar hides and shows the author colours.
 3. What another person writes appears at once in their colour. Here Jonas Weber added the last point.
 4. The number at the bottom right shows how many people are in the pad.
 

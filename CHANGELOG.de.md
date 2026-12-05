@@ -8,13 +8,26 @@ Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
 ## [Unveröffentlicht]
 
+## [0.30.0] - 2026-12-05
+
+### Geändert
+
+- Werkzeugleiste des Pads: Sie zeigt links 14 statt 28 Elemente. Schriftgröße, Farbe, Ausrichtung und Einrücken
+  stehen im Menü „Format“. Markdown, Bewertung, Seitenumbruch und Vorlage stehen im Menü „Einfügen“. Die Auswahl
+  „Tabelle“ erscheint nur in einer Tabelle. Absender und Dokumentart des PDF stehen unter „Teilen und exportieren“.
+  Der Knopf für die Autorenfarben steht rechts.
+
+### Behoben
+
+- Hilfe: Der Hinweis zum Inhaltsverzeichnis nennt jetzt beide Bedingungen, unter denen der Titel des Pads fehlt.
+
 ## [0.29.1] - 2026-12-04
 
 ### Geändert
 
 - Inhaltsverzeichnis ohne den Titel des Pads: Ist die erste Überschrift die einzige der Ebene 1 und folgen ihr
   weitere, dann ist sie der Titel des Pads. Sie steht nicht mehr im Baustein Inhaltsverzeichnis und nicht mehr in
-  den Exporten HTML, Markdown, Text, Word und PDF. Die Seitenleiste behält sie zum Springen. Pads mit mehreren
+  den Exporten HTML, Markdown, Text, Word und PDF (auch `getHTML` und `getText` der API). Die Seitenleiste behält sie zum Springen. Pads mit mehreren
   Überschriften der Ebene 1 bleiben, wie sie sind.
 
 ## [0.29.0] - 2026-12-03

@@ -252,4 +252,20 @@ html[data-theme="dark"] #editor .ProseMirror nav.toc { background: #262626; }
 #editor .ProseMirror-selectednode.seitenumbruch { outline: 2px solid var(--primary); outline-offset: 4px; }
 @media print { #editor .ProseMirror .seitenumbruch { border: 0; margin: 0; break-after: page; } #editor .ProseMirror .seitenumbruch::after { content: none; } }
 /* Absender und Dokumentart: lange Namen kürzen, das Kürzel steht vorn; der volle Name steht im Titel */
-.tsel.gestaltung { max-width: 15em; text-overflow: ellipsis; }
+.popup .gwahl { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; font-size: 12px; color: var(--dark); max-width: 22rem; }
+.popup .gwahl .tsel { min-height: 44px; margin: 0; width: 100%; text-overflow: ellipsis; }
+/* Ab Tablet-Breite bleibt die rechte Gruppe in der ersten Zeile, nur die linke bricht um */
+@media (min-width: 600px) { #toolbar { flex-wrap: nowrap; align-items: flex-start; } #toolbar .menu_left { flex: 1; min-width: 0; } #toolbar .menu_right { flex: none; flex-wrap: nowrap; } }
+/* Menüs der Werkzeugleiste: Knopf wie eine Auswahlliste, darunter das Feld; Ziele im Feld mindestens 44 px */
+.tbmenu { position: relative; display: inline-flex; }
+.tbmenu-knopf { cursor: pointer; }
+.tbmenu-knopf[aria-expanded="true"] { box-shadow: inset 0 -2px 0 var(--primary); }
+.tbfeld { position: absolute; top: calc(100% + 2px); left: 0; z-index: 30; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; min-width: 240px; max-width: calc(100vw - 16px); padding: 8px; background: var(--super-light); border: 1px solid var(--border); border-radius: 3px; box-shadow: 0 2px 12px #0002; }
+.tbfeld[hidden] { display: none; }
+.tbfeld .ib.mit-text { justify-content: flex-start; gap: 10px; width: 100%; height: auto; min-height: 44px; margin: 0; padding: 0 8px; font-size: 14px; text-align: left; }
+.tbfeld .ib.mit-text .buttonicon { flex: none; width: 18px; text-align: center; }
+.tbfeld .tsel { width: 100%; height: auto; min-height: 44px; margin: 0; }
+.tbfeld .reihe { display: flex; gap: 2px; }
+.tbfeld .reihe .ib { flex: 1; min-width: 44px; height: 44px; margin: 0; }
+.theme-eckig .tbfeld { border-radius: 0; box-shadow: 0 2px 10px #0003; }
+html[data-theme="dark"] .tbfeld { box-shadow: 0 2px 12px #000a; }

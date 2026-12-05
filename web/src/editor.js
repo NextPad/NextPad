@@ -10,7 +10,7 @@ import { Markdown } from '@tiptap/markdown'
 import { TaskList, TaskItem } from '@tiptap/extension-list'
 import CodeBlock from '@tiptap/extension-code-block'
 import { batchRemoteUpdates } from './yjs-batch.js'
-import { tableExtensions, addTableTools } from './table-tools.js'
+import { tableExtensions, addTableButton, addTableMenu } from './table-tools.js'
 import { createRating, thumbSvg } from './rating.js'
 import { TableOfContents, createTocSidebar } from './toc.js'
 import * as Y from 'yjs'
@@ -355,7 +355,7 @@ function ibtn(parent, icon, title, fn, isActive) {
 }
 // Absender und Dokumentart des PDF je Pad, getrennt wählbar. Beide gelten für alle, die das Pad bearbeiten.
 function gestaltungWahl(parent, feld, titel, eintraege, aktuell) {
-  const sel = document.createElement('select'); sel.className = 'tsel gestaltung'; sel.setAttribute('aria-label', titel)
+  const sel = document.createElement('select'); sel.className = 'tsel gestaltung'
   for (const [v, t] of eintraege) { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o) }
   sel.value = aktuell
   const meldung = document.createElement('span'); meldung.className = 'nur-vorlesen'; meldung.setAttribute('role', 'status')
@@ -368,7 +368,9 @@ function gestaltungWahl(parent, feld, titel, eintraege, aktuell) {
   })
   titelSetzen()
   sel.setzen = v => { sel.value = gespeichert = v; titelSetzen() }
-  parent.appendChild(sel); parent.appendChild(meldung); return sel
+  const l = document.createElement('label'); l.className = 'gwahl'
+  const t = document.createElement('span'); t.textContent = titel; l.appendChild(t); l.appendChild(sel)
+  parent.appendChild(l); parent.appendChild(meldung); return sel
 }
 // Schrift im Editor wie im PDF: Klassen np-vorlage-<id> und np-mit-absender, dazu die
 // Schnitte als Variablen. Welche Überschrift welchen Schnitt bekommt, legt das Stylesheet des Themes fest.
@@ -430,6 +432,38 @@ function select(parent, title, label, entries, onChange) {
   sel.addEventListener('change', () => { if (sel.value !== '') onChange(sel.value); sel.value = ''; editor.commands.focus() })
   parent.appendChild(sel); return sel
 }
+// Menü in der Werkzeugleiste: ein Knopf mit Text klappt ein Feld mit den seltener gebrauchten Werkzeugen auf.
+// Kein role="menu": im Feld stehen auch Auswahllisten, deshalb gilt die gewohnte Tab-Reihenfolge.
+const menueZu = []
+let menueNr = 0
+function menue(parent, titel, nachWahlZu) {
+  const w = document.createElement('span'); w.className = 'tbmenu'
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tsel tbmenu-knopf'; b.textContent = titel
+  const feld = document.createElement('div'); feld.className = 'tbfeld'; feld.id = `tbfeld-${++menueNr}`; feld.hidden = true
+  feld.setAttribute('role', 'group'); feld.setAttribute('aria-label', titel)
+  b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', feld.id)
+  const zu = () => { feld.hidden = true; b.setAttribute('aria-expanded', 'false') }
+  b.addEventListener('click', () => {
+    const auf = feld.hidden
+    for (const z of menueZu) z()
+    if (!auf) return
+    feld.hidden = false; b.setAttribute('aria-expanded', 'true')
+    // am rechten Rand nach links rücken, damit das Feld im Fenster bleibt
+    feld.style.left = '0'
+    const ueber = feld.getBoundingClientRect().right - (document.documentElement.clientWidth - 8)
+    if (ueber > 0) feld.style.left = `${-ueber}px`
+  })
+  if (nachWahlZu) { feld.addEventListener('click', e => { if (e.target.closest('button')) zu() }); feld.addEventListener('change', zu) }
+  w.addEventListener('keydown', e => { if (e.key === 'Escape' && !feld.hidden) { e.stopPropagation(); zu(); b.focus() } })
+  menueZu.push(zu)
+  w.appendChild(b); w.appendChild(feld); parent.appendChild(w); return feld
+}
+document.addEventListener('click', e => { if (!e.target.closest?.('.tbmenu')) for (const z of menueZu) z() })
+// Knopf im Menü: Symbol und daneben der Name ohne das Tastenkürzel in Klammern
+function mbtn(parent, icon, title, fn, isActive) {
+  const b = ibtn(parent, icon, title, fn, isActive); b.classList.add('mit-text')
+  const t = document.createElement('span'); t.textContent = title.replace(/\s*\(.*\)$/, ''); b.appendChild(t); return b
+}
 const menuLeft = document.createElement('div'); menuLeft.className = 'menu_left'; tb.appendChild(menuLeft)
 // Logo der Einrichtung; bei freien Pads führt es wie das Haus-Symbol zur Startseite
 if (cfg.logo) {
@@ -448,52 +482,50 @@ if (!cfg.readonly) {
   ibtn(menuLeft, I.underline, tx('unterstrichen'), () => editor.chain().toggleUnderline().run(), () => editor.isActive('underline'))
   ibtn(menuLeft, I.strike, tx('durchgestrichen'), () => editor.chain().toggleStrike().run(), () => editor.isActive('strike'))
   sep(menuLeft)
-  ibtn(menuLeft, I.ol, tx('nummeriert'), () => editor.chain().toggleOrderedList().run(), () => editor.isActive('orderedList'))
-  ibtn(menuLeft, I.ul, tx('aufzaehlung'), () => editor.chain().toggleBulletList().run(), () => editor.isActive('bulletList'))
-  ibtn(menuLeft, I.tasks, tx('aufgaben'), () => editor.chain().focus().toggleTaskList().run(), () => editor.isActive('taskList'))
-  ibtn(menuLeft, I.indent, tx('einruecken'), () => { editor.commands.focus(); inList(editor) ? editor.commands.sinkListItem(editor.isActive('taskItem') ? 'taskItem' : 'listItem') : editor.commands.indent() })
-  ibtn(menuLeft, I.outdent, tx('ausruecken'), () => { editor.commands.focus(); inList(editor) ? editor.commands.liftListItem(editor.isActive('taskItem') ? 'taskItem' : 'listItem') : editor.commands.outdent() })
-  sep(menuLeft)
-  ibtn(menuLeft, I.undo, tx('rueckgaengig'), () => editor.chain().undo().run())
-  ibtn(menuLeft, I.redo, tx('wiederholen'), () => editor.chain().redo().run())
-  sep(menuLeft)
-}
-ibtn(menuLeft, I.eye, tx('autorenfarben'), () => { showColors = !showColors; document.getElementById('editor').classList.toggle('no-colors', !showColors) }, () => !showColors)
-if (!cfg.readonly) {
-  sep(menuLeft)
-  select(menuLeft, tx('schriftgroesse'), tx('schriftgroesse'), [['', tx('standard')], ...[8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 24, 30, 36, 48].map(n => [n + 'px', String(n)])], v => v ? editor.chain().setFontSize(v).run() : editor.chain().unsetFontSize().run())
-  select(menuLeft, tx('textfarbe'), tx('farbe'), [['', tx('schwarz')], ['#d32f2f', tx('rot')], ['#2e8b57', tx('gruen')], ['#1e5bc6', tx('blau')], ['#c9a800', tx('gelb')], ['#e07a00', tx('orange')], ['#6f42c1', tx('violett')], ['#8b4513', tx('braun')]], v => v ? editor.chain().setColor(v).run() : editor.chain().unsetColor().run())
-  sep(menuLeft)
-  ibtn(menuLeft, I.alignL, tx('links'), () => editor.chain().setTextAlign('left').run(), () => editor.isActive({ textAlign: 'left' }))
-  ibtn(menuLeft, I.alignC, tx('zentriert'), () => editor.chain().setTextAlign('center').run(), () => editor.isActive({ textAlign: 'center' }))
-  ibtn(menuLeft, I.alignR, tx('rechts'), () => editor.chain().setTextAlign('right').run(), () => editor.isActive({ textAlign: 'right' }))
-  ibtn(menuLeft, I.alignJ, tx('blocksatz'), () => editor.chain().setTextAlign('justify').run(), () => editor.isActive({ textAlign: 'justify' }))
-  sep(menuLeft)
   select(menuLeft, tx('absatzstil'), tx('stil'), [['p', tx('normal')], ...[1, 2, 3, 4].map(n => [String(n), tx('ueberschrift', { n })]), ['code', tx('code')], ['quote', tx('zitat')]], v => {
     if (v === 'quote') { if (!editor.isActive('blockquote')) editor.chain().setBlockquote().run(); return }
     if (v === 'p' && editor.isActive('blockquote') && editor.isActive('paragraph')) { editor.chain().lift('blockquote').run(); return }
     v === 'p' ? editor.chain().setParagraph().run() : v === 'code' ? editor.chain().setCodeBlock().run() : editor.chain().setHeading({ level: +v }).run()
   })
+  sep(menuLeft)
+  ibtn(menuLeft, I.ol, tx('nummeriert'), () => editor.chain().toggleOrderedList().run(), () => editor.isActive('orderedList'))
+  ibtn(menuLeft, I.ul, tx('aufzaehlung'), () => editor.chain().toggleBulletList().run(), () => editor.isActive('bulletList'))
+  ibtn(menuLeft, I.tasks, tx('aufgaben'), () => editor.chain().focus().toggleTaskList().run(), () => editor.isActive('taskList'))
+  sep(menuLeft)
+  const linkBtn = ibtn(menuLeft, '', tx('verweis'), () => openLinkDialog(), () => editor.isActive('link'))
+  linkBtn.querySelector('.buttonicon').innerHTML = LINK_SVG
+  addTableButton(editor, menuLeft, { ibtn, icon: I.table })
+  sep(menuLeft)
+  ibtn(menuLeft, I.undo, tx('rueckgaengig'), () => editor.chain().undo().run())
+  ibtn(menuLeft, I.redo, tx('wiederholen'), () => editor.chain().redo().run())
+  sep(menuLeft)
+  const einfuegen = menue(menuLeft, tx('menue_einfuegen'), true)
+  mbtn(einfuegen, I.md, tx('markdown'), () => openMarkdownDialog())
+  const rateBtn = mbtn(einfuegen, '', tx('bewertung'), () => editor.chain().focus().insertRating().run())
+  rateBtn.querySelector('.buttonicon').innerHTML = thumbSvg('up', 15)
+  const umbruchBtn = mbtn(einfuegen, '', tx('seitenumbruch_einfuegen'), () => editor.chain().focus().setSeitenumbruch().run())
+  umbruchBtn.querySelector('.buttonicon').innerHTML = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 1v4h10V1M3 15v-4h10v4"/><path d="M1 8h2.5M6 8h4M12.5 8H15"/></svg>'
   if (cfg.vorlagen?.length) {
-    select(menuLeft, tx('vorlage_einfuegen'), tx('vorlage'), cfg.vorlagen.map(v => [v.id, v.name]), id => {
+    select(einfuegen, tx('vorlage_einfuegen'), tx('vorlage'), cfg.vorlagen.map(v => [v.id, v.name]), id => {
       const v = cfg.vorlagen.find(x => x.id === id)
       // ein leerer Listenpunkt braucht für TipTap einen Absatz, die Vorlagen schreiben ihn kurz als <li></li>
       if (v) editor.chain().focus().insertContent(v.html.replaceAll('<li></li>', '<li><p></p></li>')).run()
     })
   }
-  if (cfg.absender?.length) gestaltungFelder.stil = gestaltungWahl(menuLeft, 'stil', tx('absender'), [['', tx('absender_vorgabe')], ...cfg.absender.map(g => [g.id, g.name])], cfg.absenderWahl || '')
-  if (cfg.arten?.length > 1) gestaltungFelder.art = gestaltungWahl(menuLeft, 'art', tx('dokumentart'), cfg.arten.map(a => [a.id, a.name]), cfg.art || 'standard')
-  sep(menuLeft)
-  ibtn(menuLeft, I.md, tx('markdown'), () => openMarkdownDialog())
-  const linkBtn = ibtn(menuLeft, '', tx('verweis'), () => openLinkDialog(), () => editor.isActive('link'))
-  linkBtn.querySelector('.buttonicon').innerHTML = LINK_SVG
-  sep(menuLeft)
-  addTableTools(editor, menuLeft, { ibtn, select, icon: I.table })
-  const rateBtn = ibtn(menuLeft, '', tx('bewertung'), () => editor.chain().focus().insertRating().run())
-  rateBtn.querySelector('.buttonicon').innerHTML = thumbSvg('up', 15)
-  const umbruchBtn = ibtn(menuLeft, '', tx('seitenumbruch_einfuegen'), () => editor.chain().focus().setSeitenumbruch().run())
-  umbruchBtn.querySelector('.buttonicon').innerHTML = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 1v4h10V1M3 15v-4h10v4"/><path d="M1 8h2.5M6 8h4M12.5 8H15"/></svg>'
+  // bleibt offen: Einrücken und Ausrichten braucht man oft mehrmals hintereinander
+  const format = menue(menuLeft, tx('menue_format'), false)
+  select(format, tx('schriftgroesse'), tx('schriftgroesse'), [['', tx('standard')], ...[8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 24, 30, 36, 48].map(n => [n + 'px', String(n)])], v => v ? editor.chain().setFontSize(v).run() : editor.chain().unsetFontSize().run())
+  select(format, tx('textfarbe'), tx('farbe'), [['', tx('schwarz')], ['#d32f2f', tx('rot')], ['#2e8b57', tx('gruen')], ['#1e5bc6', tx('blau')], ['#c9a800', tx('gelb')], ['#e07a00', tx('orange')], ['#6f42c1', tx('violett')], ['#8b4513', tx('braun')]], v => v ? editor.chain().setColor(v).run() : editor.chain().unsetColor().run())
+  const reihe = document.createElement('div'); reihe.className = 'reihe'; format.appendChild(reihe)
+  ibtn(reihe, I.alignL, tx('links'), () => editor.chain().setTextAlign('left').run(), () => editor.isActive({ textAlign: 'left' }))
+  ibtn(reihe, I.alignC, tx('zentriert'), () => editor.chain().setTextAlign('center').run(), () => editor.isActive({ textAlign: 'center' }))
+  ibtn(reihe, I.alignR, tx('rechts'), () => editor.chain().setTextAlign('right').run(), () => editor.isActive({ textAlign: 'right' }))
+  ibtn(reihe, I.alignJ, tx('blocksatz'), () => editor.chain().setTextAlign('justify').run(), () => editor.isActive({ textAlign: 'justify' }))
+  mbtn(format, I.indent, tx('einruecken'), () => { editor.commands.focus(); inList(editor) ? editor.commands.sinkListItem(editor.isActive('taskItem') ? 'taskItem' : 'listItem') : editor.commands.indent() })
+  mbtn(format, I.outdent, tx('ausruecken'), () => { editor.commands.focus(); inList(editor) ? editor.commands.liftListItem(editor.isActive('taskItem') ? 'taskItem' : 'listItem') : editor.commands.outdent() })
+  addTableMenu(editor, menuLeft, select)
 }
+ibtn(menuRight, I.eye, tx('autorenfarben'), () => { showColors = !showColors; document.getElementById('editor').classList.toggle('no-colors', !showColors) }, () => !showColors)
 const tocBtn = ibtn(menuRight, I.toc, tx('inhalt_umschalten'), () => toc.toggle(), () => toc.open)
 const toc = createTocSidebar(editor, edBox, { readonly: cfg.readonly, onChange: open => { tocBtn.classList.toggle('selected', open); tocBtn.setAttribute('aria-pressed', String(open)) } })
 // Dunkler Modus: eigene Wahl merkt sich der Browser, sonst gilt die Einstellung des Geräts
@@ -556,6 +588,11 @@ const exportPopup = document.createElement('div'); exportPopup.className = 'popu
 // Einladen nur bei freien Pads: Gruppenpads aus Moodle erreicht nur, wer im Kurs ist
 if (cfg.free) exportPopup.appendChild(einladen())
 exportPopup.insertAdjacentHTML('beforeend', `<h2>${tx('export_titel')}</h2>`)
+// Absender und Dokumentart gelten für das ganze Dokument und stehen deshalb beim Export
+if (!cfg.readonly) {
+  if (cfg.absender?.length) gestaltungFelder.stil = gestaltungWahl(exportPopup, 'stil', tx('absender'), [['', tx('absender_vorgabe')], ...cfg.absender.map(g => [g.id, g.name])], cfg.absenderWahl || '')
+  if (cfg.arten?.length > 1) gestaltungFelder.art = gestaltungWahl(exportPopup, 'art', tx('dokumentart'), cfg.arten.map(a => [a.id, a.name]), cfg.art || 'standard')
+}
 for (const [label, fmt, icon, title] of [['HTML', 'html', I.code, tx('export_als', { format: 'HTML' })], ['Markdown', 'md', I.md, tx('export_als', { format: 'Markdown' })], ['Word', 'docx', I.file, tx('export_als', { format: 'Word' })], [tx('export_text'), 'txt', I.file, tx('export_als', { format: tx('export_text') })], ['PDF', 'pdf', I.pdf, tx('export_als', { format: 'PDF' })], [tx('drucken'), 'print', I.pdf, tx('druckansicht')]].filter(([, fmt]) => fmt !== 'pdf' || cfg.pdf !== false)) {
   const a = document.createElement('a'); a.href = `${cfg.basePath}/p/${encodeURIComponent(cfg.urlId)}/export/${fmt}`; a.target = '_blank'; a.rel = 'noopener'; a.title = title
   a.innerHTML = `<span class="buttonicon" aria-hidden="true">${icon}</span> ${label}`; exportPopup.appendChild(a)

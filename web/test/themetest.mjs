@@ -44,6 +44,7 @@ if (process.env.NEXTPAD_OHNE_PDF !== '1') {
   check('Dokumentart zur Wahl: standard und bericht', JSON.stringify(await optionen(1)) === '["standard","bericht"]', JSON.stringify(await optionen(1)))
   check('Editor in Vorlage standard ohne Absender', await p.evaluate(() => document.body.classList.contains('np-vorlage-standard') && !document.body.classList.contains('np-mit-absender')))
   const gespeichert = antwort => p.waitForResponse(r => r.url().endsWith('/gestaltung') && r.request().method() === 'POST').then(r => r.ok())
+  await p.click('button[title="Teilen und exportieren"]')
   let ok = gespeichert(); await p.selectOption('select.tsel.gestaltung >> nth=1', 'bericht')
   check('Dokumentart gespeichert', await ok)
   ok = gespeichert(); await p.selectOption('select.tsel.gestaltung >> nth=0', 'fb-x')

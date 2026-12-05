@@ -59,7 +59,7 @@ check('Dreimal Enter verlässt den Block', after?.type === 'paragraph' && text(a
 await page.keyboard.press('Enter'); await paste('Vorher\n\n```js\nlet x = 1 < 2\n```'); await page.waitForTimeout(300)
 cb = await blocks()
 check('Eingefügtes Markdown mit Zaun', cb.length === 2 && cb[1].attrs.language === 'js' && text(cb[1]) === 'let x = 1 < 2', JSON.stringify(cb[1]))
-await page.click('button[title^="Markdown-Text einfügen"]'); await page.waitForSelector('#mddialog textarea')
+await page.click('button.tbmenu-knopf:has-text("Einfügen")'); await page.click('button[title^="Markdown-Text einfügen"]'); await page.waitForSelector('#mddialog textarea')
 await page.fill('#mddialog textarea', '~~~\nohne Sprache\n~~~'); await page.click('#mddialog button[value="ok"]'); await page.waitForTimeout(300)
 cb = await blocks()
 check('Dialog mit Zaun', cb.length === 3 && text(cb[2]) === 'ohne Sprache' && !cb[2].attrs.language, JSON.stringify(cb[2]))

@@ -17,12 +17,14 @@ const ACTIONS = [
 ]
 
 // ibtn und select kommen aus der Werkzeugleiste des Editors, damit Aussehen und Verhalten gleich bleiben.
-export function addTableTools(editor, parent, { ibtn, select, icon }) {
+export function addTableButton(editor, parent, { ibtn, icon }) {
   ibtn(parent, icon, tx('tabelle_einfuegen'), () => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(), () => editor.isActive('table'))
+}
+// Die Auswahl steht am Ende der Leiste und erscheint nur in einer Tabelle, so verschiebt sie keinen anderen Knopf.
+export function addTableMenu(editor, parent, select) {
   const sel = select(parent, tx('tabelle_bearbeiten'), tx('tabelle'), ACTIONS.map(([v, t]) => [v, t]), v => {
     const a = ACTIONS.find(x => x[0] === v); if (a) a[2](editor.chain().focus()).run()
   })
-  // bleibt stehen, damit die Leiste nicht springt; außerhalb einer Tabelle nur ausgegraut
-  const sync = () => { sel.disabled = !editor.isActive('table') }
+  const sync = () => { sel.hidden = !editor.isActive('table') }
   editor.on('selectionUpdate', sync); editor.on('transaction', sync); sync()
 }

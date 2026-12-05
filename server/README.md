@@ -176,7 +176,7 @@ A typesetting template is a Typst module with a function `vorlage`:
 `meta` holds `titel`, `kopf`, `fuss`, `datum`, `produkt`, `akzent` (`#rrggbb`), `rahmen` (layout with logo and accent line), `logo` (path or `none`), `hausschrift` (family name or `none`), `sprache`, `region`, `seite` and `von` (for "Page 1 of 3"), plus `absender` (see below, otherwise `none`).
 
 - Only the neutral template `standard` is built in. A theme template with the id `standard` replaces it.
-- Every template that passes the start check is a document type. Whoever can edit a text pad chooses it in the toolbar; it applies to all PDFs of the pad. Without a choice `standard` applies, as it does when the chosen template drops out.
+- Every template that passes the start check is a document type. Whoever can edit a text pad chooses it in the “Share and export” menu; it applies to all PDFs of the pad. Without a choice `standard` applies, as it does when the chosen template drops out.
 - The content calls tables through `np-linie(n, kopf)` (rules, value for `stroke`), `np-kopf(kopf)` (fill, value for `fill`) and `np-quer(inhalt)` (wide tables). If the template defines one of them, it is used; otherwise a grid with grey header and a landscape page.
 - Typst sees only the theme directory, read-only. Paths in a template are relative to the template, with a leading `/` relative to the theme directory. There are no packages from the network.
 - Fonts: the built-in ones (Liberation Sans and Mono, Noto Emoji), every `.ttf`/`.otf` directly in the theme directory and in the directories listed in `schriften`.
