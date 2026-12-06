@@ -351,7 +351,7 @@ const I = { tasks: '\ue832', table: '\uf0ce', toc: '\ue82e', bold: '', italic
 function ibtn(parent, icon, title, fn, isActive) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'ib'; b.title = title; b.setAttribute('aria-label', title)
   const i = document.createElement('span'); i.className = 'buttonicon'; i.textContent = icon; i.setAttribute('aria-hidden', 'true'); b.appendChild(i)
-  b.addEventListener('click', () => { fn(); editor.commands.focus() }); b._isActive = isActive; parent.appendChild(b); return b
+  b.addEventListener('click', () => { fn(); editor.commands.focus() }); b._isActive = isActive; if (isActive) b.setAttribute('aria-pressed', 'false'); parent.appendChild(b); return b
 }
 // Absender und Dokumentart des PDF je Pad, getrennt wählbar. Beide gelten für alle, die das Pad bearbeiten.
 function gestaltungWahl(parent, feld, titel, eintraege, aktuell) {
@@ -455,6 +455,8 @@ function menue(parent, titel, nachWahlZu) {
   })
   if (nachWahlZu) { feld.addEventListener('click', e => { if (e.target.closest('button')) zu() }); feld.addEventListener('change', zu) }
   w.addEventListener('keydown', e => { if (e.key === 'Escape' && !feld.hidden) { e.stopPropagation(); zu(); b.focus() } })
+  // Nur der Weg mit Tab hinaus schließt. Ein Knopf im Menü „Format“ gibt den Fokus an den Text und lässt es offen.
+  w.addEventListener('keydown', e => { if (e.key === 'Tab') setTimeout(() => { if (!w.contains(document.activeElement)) zu() }) })
   menueZu.push(zu)
   w.appendChild(b); w.appendChild(feld); parent.appendChild(w); return feld
 }
@@ -525,7 +527,9 @@ if (!cfg.readonly) {
   mbtn(format, I.outdent, tx('ausruecken'), () => { editor.commands.focus(); inList(editor) ? editor.commands.liftListItem(editor.isActive('taskItem') ? 'taskItem' : 'listItem') : editor.commands.outdent() })
   addTableMenu(editor, menuLeft, select)
 }
-ibtn(menuRight, I.eye, tx('autorenfarben'), () => { showColors = !showColors; document.getElementById('editor').classList.toggle('no-colors', !showColors) }, () => !showColors)
+// Hervorgehoben ist der Knopf bei ausgeblendeten Farben, vorgelesen wird der Zustand der Farben selbst.
+const farbenBtn = ibtn(menuRight, I.eye, tx('autorenfarben'), () => { showColors = !showColors; document.getElementById('editor').classList.toggle('no-colors', !showColors) }, () => !showColors)
+farbenBtn._gedrueckt = () => showColors; farbenBtn.setAttribute('aria-pressed', 'true')
 const tocBtn = ibtn(menuRight, I.toc, tx('inhalt_umschalten'), () => toc.toggle(), () => toc.open)
 const toc = createTocSidebar(editor, edBox, { readonly: cfg.readonly, onChange: open => { tocBtn.classList.toggle('selected', open); tocBtn.setAttribute('aria-pressed', String(open)) } })
 // Dunkler Modus: eigene Wahl merkt sich der Browser, sonst gilt die Einstellung des Geräts
@@ -577,7 +581,7 @@ function rememberPad() {
 rememberPad()
 provider.on('sync', synced => { if (synced) rememberPad() })
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') rememberPad() })
-editor.on('transaction', () => { for (const b of tb.querySelectorAll('button')) if (b._isActive) b.classList.toggle('selected', !!b._isActive()) })
+editor.on('transaction', () => { for (const b of tb.querySelectorAll('button')) if (b._isActive) { const an = !!b._isActive(); b.classList.toggle('selected', an); b.setAttribute('aria-pressed', String(b._gedrueckt ? !!b._gedrueckt() : an)) } })
 
 // Fußleiste wie bei Etherpad: links Zeitleiste und Export, rechts Teilnehmende
 const fl = document.createElement('div'); fl.className = 'menu_left'; sb.appendChild(fl)

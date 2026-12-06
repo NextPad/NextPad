@@ -38,6 +38,13 @@ pub fn nach_kalender(utc_ms: i64) -> Option<Art> {
     }
 }
 
+/// Das Jahr, das das Feuerwerk feiert: an Silvester das kommende, an Neujahr das gerade begonnene.
+/// Ab Juli gilt schon das nächste, damit die Vorschau mit `feuerwerk` stimmt.
+fn neues_jahr(utc_ms: i64) -> i64 {
+    let (jahr, monat, _) = crate::pdf::ymd(utc_ms + 3_600_000);
+    jahr + i64::from(monat >= 7)
+}
+
 /// `NEXTPAD_SCHMUCK`: `kalender` schmückt nach Datum, `schnee` und `feuerwerk` zeigen den Schmuck sofort.
 /// Ohne Angabe und mit jedem anderen Wert bleibt die Seite ohne Schmuck.
 fn wahl(wert: Option<&str>, utc_ms: i64) -> Option<Art> {
@@ -49,10 +56,10 @@ fn wahl(wert: Option<&str>, utc_ms: i64) -> Option<Art> {
     }
 }
 
-fn html(art: Art, sp: Sprache, base: &str) -> String {
+fn html(art: Art, sp: Sprache, base: &str, jahr: i64) -> String {
     let (css, teile, schalter) = match art {
         Art::Schnee => (SCHNEE_CSS, ["❄", "❅", "❆"].iter().cycle().take(16).map(|z| format!("<span>{z}</span>")).collect::<String>(), "schmuck.schnee_aus"),
-        Art::Feuerwerk => (FEUERWERK_CSS, "<i></i>".repeat(6), "schmuck.feuerwerk_aus"),
+        Art::Feuerwerk => (FEUERWERK_CSS, format!("{}<b>{jahr}</b>", "<i></i>".repeat(6)), "schmuck.feuerwerk_aus"),
     };
     // Das Skript liegt wegen `script-src 'self'` in einer eigenen Datei.
     format!(r#"<style>{GEMEINSAM_CSS}{css}</style><div class="np-schmuck-rahmen"><label class="np-schmuck-schalter"><input type="checkbox" id="np-schmuck-aus"> {schalter}</label><div class="np-schmuck" aria-hidden="true">{teile}</div></div><script src="{base}/static/schmuck.js?v={v}"></script>"#,
@@ -61,7 +68,8 @@ fn html(art: Art, sp: Sprache, base: &str) -> String {
 
 /// Schmuck für das Seitenende, leer außerhalb der Zeiträume und ohne Einstellung.
 pub fn fuer_seite(sp: Sprache, base: &str) -> String {
-    wahl(crate::config::var("SCHMUCK").as_deref(), crate::ids::now_ms()).map(|art| html(art, sp, base)).unwrap_or_default()
+    let jetzt = crate::ids::now_ms();
+    wahl(crate::config::var("SCHMUCK").as_deref(), jetzt).map(|art| html(art, sp, base, neues_jahr(jetzt))).unwrap_or_default()
 }
 
 pub async fn skript() -> Response {
@@ -102,11 +110,21 @@ mod tests {
 
     #[test]
     fn schalter_in_beiden_sprachen() {
-        let s = html(Art::Schnee, Sprache::De, "/np");
+        let s = html(Art::Schnee, Sprache::De, "/np", 2027);
         assert!(s.contains("> Schnee aus</label>") && s.contains(r#"aria-hidden="true"><span>❄</span>"#) && s.contains("prefers-reduced-motion"));
         assert_eq!(s.matches("<span>").count(), 16);
         assert!(s.contains(r#"<script src="/np/static/schmuck.js?v="#) && !s.contains("<script>"), "kein Inline-Skript wegen der CSP");
-        let f = html(Art::Feuerwerk, Sprache::En, "");
-        assert!(f.contains("> Fireworks off</label>") && f.matches("<i></i>").count() == 6);
+        let f = html(Art::Feuerwerk, Sprache::En, "", 2027);
+        assert!(f.contains("> Fireworks off</label>") && f.matches("<i></i>").count() == 6 && f.contains("<b>2027</b>"));
+        assert!(!s.contains("<b>"), "Jahreszahl nur beim Feuerwerk");
+    }
+
+    #[test]
+    fn neues_jahr_an_silvester_und_neujahr() {
+        assert_eq!(neues_jahr(ms(2026, 12, 31, 12, 0)), 2027, "Silvester");
+        assert_eq!(neues_jahr(ms(2026, 12, 31, 23, 30)), 2027, "Neujahr nach MEZ");
+        assert_eq!(neues_jahr(ms(2027, 1, 1, 12, 0)), 2027);
+        assert_eq!(neues_jahr(ms(2026, 12, 5, 12, 0)), 2027, "Vorschau im Advent");
+        assert_eq!(neues_jahr(ms(2027, 3, 1, 12, 0)), 2027);
     }
 }

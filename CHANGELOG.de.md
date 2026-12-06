@@ -6,7 +6,17 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei. Das For
 
 Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
-## [Unveröffentlicht]
+## [1.1.0] - 2026-12-06
+
+### Hinzugefügt
+
+- Das Feuerwerk zeigt in der Mitte die Zahl des neuen Jahres, groß und langsam pulsierend.
+
+### Behoben
+
+- Für Screenreader: Die Knöpfe Fett, Kursiv, Unterstrichen, Durchgestrichen, die Listen, die Ausrichtung und
+  „Autorenfarben“ melden jetzt, ob sie eingeschaltet sind (`aria-pressed`).
+- Wer ein Menü der Werkzeugleiste mit der Tabulatortaste verlässt, lässt es nicht mehr offen zurück.
 
 ## [1.0.0] - 2026-12-05
 

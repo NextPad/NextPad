@@ -6,3 +6,6 @@
 .np-schmuck i:nth-child(4) { left: 88%; top: 44%; color: #7b83eb; animation-delay: -1.65s; animation-duration: 3.3s; }
 .np-schmuck i:nth-child(5) { left: 25%; top: 50%; color: #e4572e; animation-delay: -2.2s; animation-duration: 3.6s; }
 .np-schmuck i:nth-child(6) { left: 62%; top: 12%; color: #f6a21d; animation-delay: -2.75s; animation-duration: 3.9s; }
+/* Die Jahreszahl pulsiert langsam in der Mitte. Sie liegt wie die Funken für Vorleseprogramme verborgen. */
+.np-schmuck b { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font: 700 clamp(3.5rem, 12vw, 9rem)/1 Arial, Helvetica, sans-serif; color: #f6a21d; text-shadow: 0 0 6px #fff, 0 0 24px rgba(246, 162, 29, .8); animation: np-jahr 4s ease-in-out infinite; }
+@keyframes np-jahr { 0%, 100% { transform: scale(.94); opacity: .5; } 50% { transform: scale(1.04); opacity: .85; } }

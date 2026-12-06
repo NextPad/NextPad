@@ -6,7 +6,17 @@ All notable changes to this project are documented in this file. The format is b
 
 German version: [CHANGELOG.de.md](CHANGELOG.de.md).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-06
+
+### Added
+
+- Fireworks show the number of the new year in the middle, large and slowly pulsing.
+
+### Fixed
+
+- For screen readers: the buttons bold, italic, underline, strikethrough, the lists, the alignment and “author
+  colors” now report whether they are switched on (`aria-pressed`).
+- Leaving a toolbar menu with the Tab key no longer leaves it open.
 
 ## [1.0.0] - 2026-12-05
 
