@@ -6,6 +6,21 @@ All notable changes to this project are documented in this file. The format is b
 
 German version: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## [1.1.1] - 2026-12-07
+
+### Changed
+
+- Markdown, rating, page break and template are back in the toolbar itself. The “Insert” menu is gone,
+  the “Format” menu stays.
+- Base font size of the start page and the other framed pages is 1rem instead of 1.0625rem (16 instead of
+  17 px at the browser default). It follows the browser setting as before.
+- Text in the editor and in the timeline is 1rem instead of 15px (16 px at the browser default) and now follows
+  the browser setting.
+
+### Security
+
+- `serde_json` 1.0.157 instead of 1.0.154 (RUSTSEC-2026-0649, RUSTSEC-2026-0650).
+
 ## [1.1.0] - 2026-12-06
 
 ### Added

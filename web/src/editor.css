@@ -19,7 +19,7 @@ body { font-family: Quicksand, Cantarell, "Open Sans", "Helvetica Neue", sans-se
 /* Editorbereich: grauer Rand mit Zeilennummern, weißes Dokument */
 #editorcontainerbox { flex: 1; overflow: auto; background: var(--light); }
 #editor { min-height: 100%; background: var(--super-light); margin-left: var(--gutter); }
-#editor .ProseMirror { outline: none; padding: 32px 60px 40px 14px; min-height: 60vh; line-height: 1.6; font-size: 15px; counter-reset: line; }
+#editor .ProseMirror { outline: none; padding: 32px 60px 40px 14px; min-height: 60vh; line-height: 1.6; font-size: 1rem; counter-reset: line; }
 #editor .ProseMirror > *, #editor .ProseMirror > ul > li, #editor .ProseMirror > ol > li { position: relative; }
 #editor .ProseMirror > :not(ul):not(ol), #editor .ProseMirror > ul > li, #editor .ProseMirror > ol > li { counter-increment: line; }
 #editor .ProseMirror > :not(ul):not(ol)::before, #editor .ProseMirror > ul > li::before, #editor .ProseMirror > ol > li::before { content: counter(line); position: absolute; right: calc(100% + 24px); top: 0.35em; width: 2.6em; text-align: right; font-size: 11px; color: #aaa; user-select: none; }
@@ -83,7 +83,7 @@ body { font-family: Quicksand, Cantarell, "Open Sans", "Helvetica Neue", sans-se
 #timeline .tl-info { padding: 6px 16px; font-size: 13px; color: var(--dark); background: var(--super-light); }
 #timeline .tl-authors { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 16px 8px; font-size: 12px; background: var(--super-light); border-bottom: 1px solid var(--border); }
 #timeline .tl-authors .user { padding: 1px 8px; border-radius: 3px; }
-#timeline .snapshot { flex: 1; overflow: auto; margin-left: var(--gutter); background: var(--super-light); padding: 18px 60px 40px 14px; line-height: 1.6; font-size: 15px; }
+#timeline .snapshot { flex: 1; overflow: auto; margin-left: var(--gutter); background: var(--super-light); padding: 18px 60px 40px 14px; line-height: 1.6; font-size: 1rem; }
 #timeline .snapshot p { margin: 0 0 .35em; }
 
 /* Markdown-Dialog */

@@ -29,7 +29,7 @@ A Markdown table arrives as a table when pasted: `| A | B |`, below it `| --- | 
 ## Rating
 
 1. Place the cursor after a suggestion.
-2. Choose **Insert rating** in the **Insert** menu. A thumbs up and a thumbs down appear, each with a count.
+2. Choose **Insert rating** in the toolbar. A thumbs up and a thumbs down appear, each with a count.
 3. Each person has one vote per rating. A second click takes it back, a click on the other thumb changes it.
 
 The counts also appear in the export. The browser counts the votes. For binding votes, use the [idea collection](../ideas/index.html) or the learning platform.
@@ -44,13 +44,13 @@ The inserted table of contents appears in the exports, in the PDF with page numb
 ## Insert Markdown
 
 1. Paste Markdown text from the clipboard into the pad. Headings with `#`, lists with `-`, tasks with `- [ ]`, `**bold**`, tables, code blocks, links and quotes are formatted.
-2. For longer text, choose **Insert Markdown text** in the **Insert** menu, put the text into the field and choose **Insert**.
+2. For longer text, choose **Insert Markdown text** in the toolbar, put the text into the field and choose **Insert**.
 
 Images stay in the text as characters.
 
 ## Page break
 
-1. Press Ctrl+Enter (Mac: Cmd+Enter) or choose **Insert page break** in the **Insert** menu.
+1. Press Ctrl+Enter (Mac: Cmd+Enter) or choose **Insert page break** in the toolbar.
 2. The pad shows a dashed line. It can be deleted like a paragraph.
 
 In the PDF and when printing, a new page starts there. In lists and tables, NextPad puts the break after them. No empty pages are created.

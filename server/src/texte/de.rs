@@ -173,7 +173,6 @@ pub const TEXTE: &[(&str, &str)] = &[
     ("editor.stil", "Stil"),
     ("editor.vorlage", "Vorlage"),
     ("editor.vorlage_einfuegen", "Vorlage an der Cursorstelle einfügen"),
-    ("editor.menue_einfuegen", "Einfügen"),
     ("editor.menue_format", "Format"),
     ("editor.absender", "Absender des PDF (Institution oder Fachbereich)"),
     ("editor.absender_vorgabe", "Vorgabe"),

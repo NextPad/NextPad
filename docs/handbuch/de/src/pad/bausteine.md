@@ -29,7 +29,7 @@ Eine Tabelle aus Markdown kommt beim Einfügen als Tabelle an: `| A | B |`, daru
 ## Bewertung
 
 1. Den Cursor hinter einen Vorschlag setzen.
-2. Im Menü **Einfügen** den Eintrag **Bewertung einfügen** wählen. Es erscheinen ein Daumen hoch und ein Daumen runter mit Zähler.
+2. In der Werkzeugleiste **Bewertung einfügen** wählen. Es erscheinen ein Daumen hoch und ein Daumen runter mit Zähler.
 3. Jede Person hat je Bewertung eine Stimme. Ein zweiter Klick nimmt sie zurück, ein Klick auf den anderen Daumen ändert sie.
 
 Die Zähler stehen auch im Export. Der Browser zählt die Stimmen. Für verbindliche Abstimmungen eignet sich die [Ideensammlung](../ideen/index.html) oder die Lernplattform.
@@ -44,13 +44,13 @@ Das eingefügte Verzeichnis erscheint in den Exporten, im PDF mit Seitenzahlen. 
 ## Markdown einfügen
 
 1. Markdown-Text aus der Zwischenablage ins Pad einfügen. Überschriften mit `#`, Listen mit `-`, Aufgaben mit `- [ ]`, `**fett**`, Tabellen, Codeblöcke, Links und Zitate werden formatiert übernommen.
-2. Für längeren Text im Menü **Einfügen** den Eintrag **Markdown-Text einfügen** wählen, den Text ins Feld setzen und **Übernehmen** wählen.
+2. Für längeren Text in der Werkzeugleiste **Markdown-Text einfügen** wählen, den Text ins Feld setzen und **Übernehmen** wählen.
 
 Bilder bleiben als Zeichenfolge stehen.
 
 ## Seitenumbruch
 
-1. Strg+Enter drücken (Mac: Cmd+Enter) oder im Menü **Einfügen** den Eintrag **Seitenumbruch einfügen** wählen.
+1. Strg+Enter drücken (Mac: Cmd+Enter) oder in der Werkzeugleiste **Seitenumbruch einfügen** wählen.
 2. Im Pad erscheint eine gestrichelte Linie. Sie lässt sich wie ein Absatz löschen.
 
 Im PDF und beim Drucken beginnt dort eine neue Seite. In Listen und Tabellen setzt NextPad den Umbruch dahinter. Leere Seiten entstehen nicht.

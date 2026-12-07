@@ -24,7 +24,7 @@ check('Einfügen: Überschrift', /<h1[ >]/.test(html) && html.includes('Aus der 
 check('Einfügen: Listen', html.includes('<ul>') && html.includes('<ol>'))
 check('Einfügen: fett und kursiv', html.includes('<strong>') && html.includes('<em>'))
 // 2. Dialog
-await page.click('button.tbmenu-knopf:has-text("Einfügen")'); await page.click('button[title^="Markdown-Text einfügen"]'); await page.waitForSelector('#mddialog textarea')
+await page.click('button[title^="Markdown-Text einfügen"]'); await page.waitForSelector('#mddialog textarea')
 await page.fill('#mddialog textarea', '## Aus dem Dialog\n\n- Dialogpunkt'); await page.click('#mddialog button[value="ok"]'); await page.waitForTimeout(300)
 const html2 = await page.evaluate(() => window.nextpad.editor.getHTML())
 check('Dialog: Überschrift und Liste', /<h2[ >]/.test(html2) && html2.includes('Aus dem Dialog') && html2.includes('Dialogpunkt'))

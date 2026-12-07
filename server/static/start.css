@@ -37,7 +37,7 @@
   --target-min: 44px;
   --radius: 0;                      /* Flächen eckig */
   --radius-control: 4px;            /* [abgeleitet] leichte Rundung nur für Bedienelemente */
-  --text-base: 1.0625rem; --text-small: .875rem; --line: 1.5;   /* rem: folgt der Schriftgröße des Browsers */
+  --text-base: 1rem; --text-small: .875rem; --line: 1.5;   /* rem: folgt der Schriftgröße des Browsers */
 }
 
 @media (prefers-color-scheme: dark) {

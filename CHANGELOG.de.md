@@ -6,6 +6,21 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei. Das For
 
 Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
+## [1.1.1] - 2026-12-07
+
+### Geändert
+
+- Markdown, Bewertung, Seitenumbruch und Vorlage stehen wieder direkt in der Werkzeugleiste. Das Menü
+  „Einfügen“ entfällt, das Menü „Format“ bleibt.
+- Die Grundschrift der Startseite und der übrigen Seiten im Rahmen ist 1rem statt 1.0625rem (16 statt 17 px
+  bei der Vorgabe des Browsers). Sie folgt weiter der Einstellung im Browser.
+- Der Text im Editor und in der Zeitleiste ist 1rem statt 15px (16 px bei der Vorgabe des Browsers) und folgt
+  jetzt der Einstellung im Browser.
+
+### Sicherheit
+
+- `serde_json` 1.0.157 statt 1.0.154 (RUSTSEC-2026-0649, RUSTSEC-2026-0650).
+
 ## [1.1.0] - 2026-12-06
 
 ### Hinzugefügt

@@ -501,14 +501,13 @@ if (!cfg.readonly) {
   ibtn(menuLeft, I.undo, tx('rueckgaengig'), () => editor.chain().undo().run())
   ibtn(menuLeft, I.redo, tx('wiederholen'), () => editor.chain().redo().run())
   sep(menuLeft)
-  const einfuegen = menue(menuLeft, tx('menue_einfuegen'), true)
-  mbtn(einfuegen, I.md, tx('markdown'), () => openMarkdownDialog())
-  const rateBtn = mbtn(einfuegen, '', tx('bewertung'), () => editor.chain().focus().insertRating().run())
+  ibtn(menuLeft, I.md, tx('markdown'), () => openMarkdownDialog())
+  const rateBtn = ibtn(menuLeft, '', tx('bewertung'), () => editor.chain().focus().insertRating().run())
   rateBtn.querySelector('.buttonicon').innerHTML = thumbSvg('up', 15)
-  const umbruchBtn = mbtn(einfuegen, '', tx('seitenumbruch_einfuegen'), () => editor.chain().focus().setSeitenumbruch().run())
+  const umbruchBtn = ibtn(menuLeft, '', tx('seitenumbruch_einfuegen'), () => editor.chain().focus().setSeitenumbruch().run())
   umbruchBtn.querySelector('.buttonicon').innerHTML = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 1v4h10V1M3 15v-4h10v4"/><path d="M1 8h2.5M6 8h4M12.5 8H15"/></svg>'
   if (cfg.vorlagen?.length) {
-    select(einfuegen, tx('vorlage_einfuegen'), tx('vorlage'), cfg.vorlagen.map(v => [v.id, v.name]), id => {
+    select(menuLeft, tx('vorlage_einfuegen'), tx('vorlage'), cfg.vorlagen.map(v => [v.id, v.name]), id => {
       const v = cfg.vorlagen.find(x => x.id === id)
       // ein leerer Listenpunkt braucht für TipTap einen Absatz, die Vorlagen schreiben ihn kurz als <li></li>
       if (v) editor.chain().focus().insertContent(v.html.replaceAll('<li></li>', '<li><p></p></li>')).run()
