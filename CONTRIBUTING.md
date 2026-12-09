@@ -70,6 +70,26 @@ This GitHub repository is published from a separate main repository. A pull requ
 therefore not merged here; its commit is applied to the main repository with you as the
 author and arrives here with the next release, which closes the pull request.
 
+Fill in the template ([`.github/pull_request_template.md`](.github/pull_request_template.md)).
+Every pull request, drafts included, follows these rules:
+
+- **One problem per pull request.** Include every change the fix or feature needs (server,
+  `web/`, rebuilt `server/static/`, tests, both languages, docs). Cleanup, refactors and a
+  second fix go into their own pull requests.
+- **Problem and change in plain words.** A short title. One or two sentences on the problem,
+  for a bug with the steps to reproduce it, then how the change solves it. Link the issue if
+  there is one.
+- **Show that it works.** Name the tests and manual checks you ran and what you saw, and
+  what you could not check. "Tests pass" alone is not evidence.
+- **Before and after for every visible change.** Screenshots of the affected views before
+  and after the change, in the variants the change touches (phone width, dark mode, German
+  and English, projector board). Add a short video when motion, timing, sound or a sequence
+  of steps matters (buzzer, quiz countdown, sync between two browsers).
+- **Upload evidence to the pull request.** Drag screenshots and videos into the description
+  on GitHub. Do not commit them to the repository.
+- **Name your tools.** If an AI agent did the work, end the description with the model and
+  the harness.
+
 ## Security reports
 
 See [`SECURITY.md`](SECURITY.md).

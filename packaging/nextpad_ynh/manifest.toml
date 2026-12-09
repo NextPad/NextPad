@@ -7,7 +7,7 @@ name = "NextPad"
 description.en = "Collaborative pads with timeline, whiteboard and Moodle login; Etherpad API compatible"
 description.de = "Gemeinsam schreiben und zeichnen mit Zeitleiste und Moodle-Anmeldung; Etherpad-kompatibel"
 
-version = "1.1.0~ynh1"
+version = "1.1.1~ynh1"
 
 maintainers = ["Christian-Maximilian Steier"]
 
@@ -76,8 +76,8 @@ ram.runtime = "100M"
 
 [resources]
     [resources.sources.main]
-    url = "https://github.com/NextPad/NextPad/releases/download/v1.1.0/nextpad-1.1.0-amd64"
-    sha256 = "ad57ac4dca525fb67787e4f40d191dee4178cdc861cbff8ca7d6065a8fd689c4"
+    url = "https://github.com/NextPad/NextPad/releases/download/v1.1.1/nextpad-1.1.1-amd64"
+    sha256 = "09b2633e8b01a238e50635fcb6c6a78e713afc6fbcaa20689b7431bb2c8e7033"
     extract = false
     rename = "nextpad"
 

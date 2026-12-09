@@ -71,6 +71,28 @@ Request wird deshalb nicht hier gemergt: Sein Commit wird mit dir als Autor ins
 Haupt-Repository übernommen und kommt mit dem nächsten Release hierher, das den Pull
 Request schließt.
 
+Fülle die Vorlage aus ([`.github/pull_request_template.md`](.github/pull_request_template.md)).
+Für jeden Pull Request, auch Entwürfe, gelten diese Regeln:
+
+- **Ein Problem pro Pull Request.** Alle Änderungen, die die Korrektur oder Funktion braucht,
+  gehören hinein (Server, `web/`, neu gebautes `server/static/`, Tests, beide Sprachen,
+  Dokumentation). Aufräumen, Umbauten und eine zweite Korrektur kommen in eigene Pull Requests.
+- **Problem und Änderung in klaren Worten.** Ein kurzer Titel. Ein bis zwei Sätze zum
+  Problem, bei einem Fehler mit den Schritten zum Nachstellen, dann wie die Änderung es löst.
+  Gibt es ein Issue, verlinke es.
+- **Zeigen, dass es funktioniert.** Nenne die Tests und Prüfungen von Hand, die du gemacht
+  hast, was dabei zu sehen war und was du nicht prüfen konntest. „Tests laufen durch“ allein
+  ist kein Nachweis.
+- **Vorher und nachher bei jeder sichtbaren Änderung.** Screenshots der betroffenen Ansichten
+  vor und nach der Änderung, in den Varianten, die die Änderung berührt (Telefonbreite,
+  dunkles Design, Deutsch und Englisch, Beamer-Ansicht). Ein kurzes Video kommt dazu, wenn
+  Bewegung, Timing, Ton oder eine Abfolge von Schritten zählt (Buzzer, Quiz-Countdown,
+  Sync zwischen zwei Browsern).
+- **Nachweise in den Pull Request hochladen.** Screenshots und Videos auf GitHub in die
+  Beschreibung ziehen. Nicht ins Repository committen.
+- **Werkzeuge nennen.** Hat ein KI-Agent die Arbeit gemacht, nenne am Ende der Beschreibung
+  Modell und Harness.
+
 ## Sicherheitsrelevante Meldungen
 
 Siehe [`SECURITY.de.md`](SECURITY.de.md).
