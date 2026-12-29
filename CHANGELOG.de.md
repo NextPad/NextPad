@@ -6,6 +6,15 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei. Das For
 
 Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
+## [Unreleased]
+
+### Behoben
+
+- Knöpfe, die nur die Ansicht ändern (Autorenfarben, Inhaltsverzeichnis, dunkler Modus, Zeitleiste, Teilen und
+  exportieren), behalten die Leseposition, statt zum eigenen Cursor zu springen, auch auf Android und iOS, und öffnen
+  nicht mehr die Bildschirmtastatur. Der Tastaturfokus bleibt auf dem Knopf. Formatierungsknöpfe scrollen weiter zum
+  Cursor, wo die Änderung passiert.
+
 ## [1.1.1] - 2026-12-07
 
 ### Geändert
