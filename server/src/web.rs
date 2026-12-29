@@ -371,7 +371,10 @@ async fn export_inner(State(state): State<Arc<AppState>>, Path((id, format)): Pa
                 let body = h.split("<body>").nth(1).and_then(|r| r.split("</body>").next()).unwrap_or("").to_string();
                 let base = &state.config.base_path;
                 let icons = icon_links();
-                let page = format!(r#"<!doctype html><html lang="{lang}"><head><meta charset="utf-8">{icons}<title>Pad</title>
+                // Titel wie im Editor-Tab; der Druckdialog schlägt ihn als Dateinamen vor
+                let titel = state.rooms.titel(&access.pad.id).await.ok().flatten().unwrap_or_else(|| "Pad".into());
+                let titel = html_escape::encode_text(&titel);
+                let page = format!(r#"<!doctype html><html lang="{lang}"><head><meta charset="utf-8">{icons}<title>{titel}</title>
 <link rel="stylesheet" href="{base}/static/editor.css?v={v}"><style>body{{max-width:48em;margin:2em auto;padding:0 1em}} @media print{{ body{{margin:0;max-width:none}} .no-print{{display:none}} span.author{{background:transparent !important}} }}</style></head>
 <body class="print-view"><p class="no-print">{hinweis} <a href="{base}/p/{id}">{zurueck}</a></p>
 {body}<script src="{base}/static/print.js"></script></body></html>"#, v = bundle_version(), id = html_escape::encode_double_quoted_attribute(&id),

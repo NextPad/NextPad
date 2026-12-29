@@ -188,6 +188,8 @@ impl Rooms {
     pub async fn html(&self, pad_id: &str) -> Result<String> { self.read(pad_id, |t, f| render::to_html(t, f)).await }
     pub async fn text(&self, pad_id: &str) -> Result<String> { self.read(pad_id, |t, f| render::to_text(t, f)).await }
     pub async fn markdown(&self, pad_id: &str) -> Result<String> { self.read(pad_id, |t, f| render::to_markdown(t, f)).await }
+    /// Titel des Pads, siehe `render::titel`.
+    pub async fn titel(&self, pad_id: &str) -> Result<Option<String>> { self.read(pad_id, |t, f| render::titel(t, f)).await }
     #[cfg(feature = "pdf")]
     pub async fn typst(&self, pad_id: &str) -> Result<String> { self.read(pad_id, |t, f| render::to_typst(t, f)).await }
     /// Exporte in der Sprache der Anfrage: `toc` ist der Titel des Inhaltsverzeichnisses.

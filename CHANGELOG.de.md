@@ -6,6 +6,18 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei. Das For
 
 Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
+## [Unreleased]
+
+### Geändert
+
+- Der Browser-Tab zeigt den Titel des Pads (seine erste nicht leere Zeile) statt nur „NextPad“, so lassen sich mehrere
+  offene Pads unterscheiden; er folgt den Änderungen aller Schreibenden. Die Druckansicht trägt denselben Titel, den
+  der Druckdialog als Namen der PDF-Datei vorschlägt.
+
+### Behoben
+
+- Die Mail vor dem Löschen nennt ein Pad mit dem reinen Text seiner ersten Zeile, ohne Markdown-Zeichen wie `**`.
+
 ## [1.1.1] - 2026-12-07
 
 ### Geändert
