@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file. The format is b
 
 German version: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## [Unreleased]
+
+### Security
+
+- The mail library lettre is updated to 0.11.26, which closes five published advisories (RUSTSEC-2026-0665 to 0669).
+
 ## [1.1.1] - 2026-12-07
 
 ### Changed

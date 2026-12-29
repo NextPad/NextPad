@@ -6,6 +6,13 @@ Alle nennenswerten Änderungen an diesem Projekt stehen in dieser Datei. Das For
 
 Englische Fassung: [CHANGELOG.md](CHANGELOG.md).
 
+## [Unreleased]
+
+### Sicherheit
+
+- Die Mail-Bibliothek lettre ist auf 0.11.26 aktualisiert; das schließt fünf veröffentlichte Sicherheitsmeldungen
+  (RUSTSEC-2026-0665 bis 0669).
+
 ## [1.1.1] - 2026-12-07
 
 ### Geändert
