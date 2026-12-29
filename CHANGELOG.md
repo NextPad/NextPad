@@ -6,6 +6,15 @@ All notable changes to this project are documented in this file. The format is b
 
 German version: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## [Unreleased]
+
+### Fixed
+
+- Buttons that only change the view (author colours, table of contents, dark mode, timeline, share and export) keep
+  the reading position instead of jumping to your own cursor, also on Android and iOS, and no longer open the
+  on-screen keyboard. Keyboard focus stays on the button. Formatting buttons still scroll to the cursor, where the
+  change happens.
+
 ## [1.1.1] - 2026-12-07
 
 ### Changed

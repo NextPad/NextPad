@@ -67,7 +67,7 @@ export const TableOfContents = Node.create({
 })
 
 // Seitenleiste im grauen Rand links; Zustand (offen/zu) merkt sich der Browser.
-export function createTocSidebar(editor, host, { readonly, onChange }) {
+export function createTocSidebar(editor, host, { readonly, onChange, onClose }) {
   const KEY = 'nextpad.toc'
   const box = document.createElement('aside'); box.id = 'tocbar'; box.setAttribute('aria-label', tx('verzeichnis'))
   const head = document.createElement('div'); head.className = 'toc-head'
@@ -100,7 +100,8 @@ export function createTocSidebar(editor, host, { readonly, onChange }) {
     },
     toggle() { sidebar.set(box.hidden) },
   }
-  close.addEventListener('click', () => { sidebar.set(false); editor.commands.focus() })
+  // Fokus zurück an den Umschalter statt in den Editor: der würde zum Cursor scrollen
+  close.addEventListener('click', () => { sidebar.set(false); onClose?.() })
   editor.on('update', refresh)
   sidebar.set(stored() === '1')
   return sidebar

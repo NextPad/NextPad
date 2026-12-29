@@ -348,10 +348,20 @@ const tb = document.getElementById('toolbar')
 const sb = document.getElementById('statusbar')
 const edBox = document.getElementById('editorcontainerbox')
 const I = { tasks: '\ue832', table: '\uf0ce', toc: '\ue82e', bold: '', italic: '', underline: '', strike: '', ol: '', ul: '', indent: '', outdent: '', undo: '', redo: '', eye: '', alignL: '', alignC: '', alignR: '', alignJ: '', md: '', history: '', share: '', users: '', cog: '', pdf: '', file: '', code: '', times: '' }
-function ibtn(parent, icon, title, fn, isActive) {
+// view = true: Knopf ändert nur die Ansicht (Farben, Inhalt, Dunkel, Zeitleiste, Export). Er holt den Editor
+// nicht in den Fokus: Das scrollt zum Cursor (auf Android und iOS auch ohne scrollIntoView) und öffnet dort die
+// Tastatur. Der Fokus bleibt auf dem Knopf; Umschalter nennen ihren Zustand in aria-pressed.
+function ibtn(parent, icon, title, fn, isActive, view = false) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'ib'; b.title = title; b.setAttribute('aria-label', title)
   const i = document.createElement('span'); i.className = 'buttonicon'; i.textContent = icon; i.setAttribute('aria-hidden', 'true'); b.appendChild(i)
-  b.addEventListener('click', () => { fn(); editor.commands.focus() }); b._isActive = isActive; if (isActive) b.setAttribute('aria-pressed', 'false'); parent.appendChild(b); return b
+  b.addEventListener('click', () => { fn(); if (view) refreshButtons(); else editor.commands.focus() }); b._isActive = isActive; if (isActive) b.setAttribute('aria-pressed', 'false'); parent.appendChild(b); return b
+}
+// Zustand der Knöpfe in Werkzeug- und Fußleiste; nach jeder Transaktion und nach Ansichtsknöpfen
+function refreshButtons() {
+  for (const b of [...tb.querySelectorAll('button'), ...sb.querySelectorAll('button')]) {
+    if (!b._isActive) continue
+    const an = !!b._isActive(); b.classList.toggle('selected', an); b.setAttribute('aria-pressed', String(b._gedrueckt ? !!b._gedrueckt() : an))
+  }
 }
 // Absender und Dokumentart des PDF je Pad, getrennt wählbar. Beide gelten für alle, die das Pad bearbeiten.
 function gestaltungWahl(parent, feld, titel, eintraege, aktuell) {
@@ -527,10 +537,10 @@ if (!cfg.readonly) {
   addTableMenu(editor, menuLeft, select)
 }
 // Hervorgehoben ist der Knopf bei ausgeblendeten Farben, vorgelesen wird der Zustand der Farben selbst.
-const farbenBtn = ibtn(menuRight, I.eye, tx('autorenfarben'), () => { showColors = !showColors; document.getElementById('editor').classList.toggle('no-colors', !showColors) }, () => !showColors)
+const farbenBtn = ibtn(menuRight, I.eye, tx('autorenfarben'), () => { showColors = !showColors; document.getElementById('editor').classList.toggle('no-colors', !showColors) }, () => !showColors, true)
 farbenBtn._gedrueckt = () => showColors; farbenBtn.setAttribute('aria-pressed', 'true')
-const tocBtn = ibtn(menuRight, I.toc, tx('inhalt_umschalten'), () => toc.toggle(), () => toc.open)
-const toc = createTocSidebar(editor, edBox, { readonly: cfg.readonly, onChange: open => { tocBtn.classList.toggle('selected', open); tocBtn.setAttribute('aria-pressed', String(open)) } })
+const tocBtn = ibtn(menuRight, I.toc, tx('inhalt_umschalten'), () => toc.toggle(), () => toc.open, true)
+const toc = createTocSidebar(editor, edBox, { readonly: cfg.readonly, onClose: () => tocBtn.focus(), onChange: open => { tocBtn.classList.toggle('selected', open); tocBtn.setAttribute('aria-pressed', String(open)) } })
 // Dunkler Modus: eigene Wahl merkt sich der Browser, sonst gilt die Einstellung des Geräts
 const THEME_KEY = 'nextpad.theme'
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
@@ -544,7 +554,7 @@ let darkBtn = null
 darkBtn = ibtn(menuRight, '\u25D0', tx('dunkel'), () => {
   try { localStorage.setItem(THEME_KEY, isDark() ? 'light' : 'dark') } catch {}
   applyTheme()
-}, isDark)
+}, isDark, true)
 darkQuery.addEventListener('change', () => { if (!storedTheme()) applyTheme() })
 applyTheme()
 // Sprache wählen (DE | EN), führt auf dieses Pad zurück
@@ -580,13 +590,16 @@ function rememberPad() {
 rememberPad()
 provider.on('sync', synced => { if (synced) rememberPad() })
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') rememberPad() })
-editor.on('transaction', () => { for (const b of tb.querySelectorAll('button')) if (b._isActive) { const an = !!b._isActive(); b.classList.toggle('selected', an); b.setAttribute('aria-pressed', String(b._gedrueckt ? !!b._gedrueckt() : an)) } })
+// Zeitleiste offen? Steht vor refreshButtons, weil der Zustand des Knopfs davon abhängt
+let timelineOpen = false
+let panel = null
+editor.on('transaction', refreshButtons)
 
 // Fußleiste wie bei Etherpad: links Zeitleiste und Export, rechts Teilnehmende
 const fl = document.createElement('div'); fl.className = 'menu_left'; sb.appendChild(fl)
 const fr = document.createElement('div'); fr.className = 'menu_right'; sb.appendChild(fr)
-ibtn(fl, I.history, tx('staende'), () => toggleTimeline(), () => timelineOpen)
-const exportBtn = ibtn(fl, I.share, tx('exportieren'), () => togglePopup(exportPopup))
+ibtn(fl, I.history, tx('staende'), () => toggleTimeline(), () => timelineOpen, true)
+const exportBtn = ibtn(fl, I.share, tx('exportieren'), () => togglePopup(exportPopup), undefined, true)
 const exportPopup = document.createElement('div'); exportPopup.className = 'popup'; exportPopup.hidden = true
 // Einladen nur bei freien Pads: Gruppenpads aus Moodle erreicht nur, wer im Kurs ist
 if (cfg.free) exportPopup.appendChild(einladen())
@@ -871,11 +884,9 @@ edBox.addEventListener('scroll', zeigeLinkFeld, { passive: true }); window.addEv
 
 // Zeitleiste wie Etherpads Timeslider: Schieberegler über alle Schritte (Vollstände und einzelne Updates),
 // Abspielen, Zeit und Autor je Schritt, Dokument im jeweiligen Stand mit Autorenfarben.
-let timelineOpen = false
-let panel = null
 async function toggleTimeline() {
   for (const x of sb.querySelectorAll('.popup')) x.hidden = true
-  if (timelineOpen) { panel.remove(); panel = null; timelineOpen = false; return }
+  if (timelineOpen) { panel.remove(); panel = null; timelineOpen = false; refreshButtons(); return }
   timelineOpen = true
   panel = document.createElement('div'); panel.id = 'timeline'
   panel.innerHTML = `<div class="tl-controls">
