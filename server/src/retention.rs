@@ -88,9 +88,7 @@ async fn notify(state: &Arc<AppState>, r: &RetentionRow, delete_after: i64) -> a
     let cfg = &state.config;
     let email = r.email.clone().ok_or_else(|| anyhow::anyhow!("keine Adresse"))?;
     let public = cfg.public_url.clone().ok_or_else(|| anyhow::anyhow!("NEXTPAD_PUBLIC_URL fehlt"))?;
-    let md = state.rooms.markdown(&r.id).await?;
-    let title = md.lines().map(|l| l.trim_start_matches('#').trim()).find(|l| !l.is_empty()).unwrap_or(&r.id).chars().take(60).collect::<String>();
-    let title = html_escape::decode_html_entities(&title).to_string();
+    let title = state.rooms.titel(&r.id).await?.unwrap_or_else(|| r.id.clone());
     // Addons haben keinen Text für ein PDF; die Mail nennt nur ihren Namen
     let addon = crate::addons::von_pad(state, &r.id);
     let sprache = r.owner_sprache.as_deref().and_then(Sprache::aus_kuerzel);

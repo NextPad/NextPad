@@ -565,11 +565,27 @@ if (cfg.free) { const home = document.createElement('a'); home.className = 'ib';
 
 window.nextpad = { editor, provider, ydoc, remoteBatch }
 
+// Titel eines Pads: erste nicht leere Zeile, gleiche Regel wie `titel` in server/src/render.rs
+function ersteZeile(n) {
+  if (n.isTextblock) return /\S[^\n]*/.exec(n.textBetween(0, n.content.size, '\n', l => l.type.name === 'hardBreak' ? '\n' : ''))?.[0].trim() || ''
+  for (let i = 0; i < n.childCount; i++) { const t = ersteZeile(n.child(i)); if (t) return t }
+  return ''
+}
+const padTitel = () => [...ersteZeile(editor.state.doc).slice(0, 120)].slice(0, 60).join('')
+// Browser-Tab zeigt den Titel, damit mehrere offene Pads unterscheidbar sind
+let tabText = ''
+function tabTitel() {
+  const t = padTitel(), s = t ? `${t} · NextPad` : 'NextPad'
+  if (s !== tabText) document.title = tabText = s
+}
+tabTitel()
+editor.on('transaction', ({ transaction }) => { if (transaction.docChanged) tabTitel() })
+
 // Zuletzt geöffnet (Startseite): freie Pads mit Titel aus der ersten Zeile, nur in diesem Browser
 function rememberPad() {
   if (!cfg.free) return
   try {
-    const title = (editor.state.doc.firstChild?.textContent || '').trim().slice(0, 60)
+    const title = padTitel()
     let l = JSON.parse(localStorage.getItem('nextpad.recent') || '[]'); if (!Array.isArray(l)) l = []
     const old = l.find(e => e && e.id === cfg.urlId)
     l = l.filter(e => e && e.id !== cfg.urlId)

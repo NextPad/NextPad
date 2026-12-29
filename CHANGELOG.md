@@ -6,6 +6,18 @@ All notable changes to this project are documented in this file. The format is b
 
 German version: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## [Unreleased]
+
+### Changed
+
+- The browser tab shows the pad's title (its first non-empty line) instead of just "NextPad", so several open pads
+  can be told apart; it follows changes by everyone writing. The print view carries the same title, which the print
+  dialog suggests as the PDF file name.
+
+### Fixed
+
+- The email before deletion names a pad by the plain text of its first line, without Markdown marks such as `**`.
+
 ## [1.1.1] - 2026-12-07
 
 ### Changed

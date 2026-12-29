@@ -389,6 +389,21 @@ pub fn to_text_mit<T: ReadTxn>(txn: &T, frag: &XmlFragmentRef, toc: &str) -> Str
     out
 }
 
+/// Titel des Pads: erste nicht leere Zeile als reiner Text ohne Listen- und Formatzeichen, höchstens 60 Zeichen;
+/// `None` bei leerem Pad. Gleiche Regel wie `padTitel()` in `web/src/editor.js`.
+pub fn titel<T: ReadTxn>(txn: &T, frag: &XmlFragmentRef) -> Option<String> {
+    frag.children(txn).find_map(|c| node_titel(txn, &c, 0))
+}
+
+fn node_titel<T: ReadTxn>(txn: &T, node: &XmlOut, depth: usize) -> Option<String> {
+    if depth > MAX_DEPTH { return None; }
+    let XmlOut::Element(el) = node else { return None };
+    if el.children(txn).any(|c| matches!(c, XmlOut::Text(_))) {
+        return code_text(txn, el).lines().map(|l| l.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}')).find(|l| !l.is_empty()).map(|l| l.chars().take(60).collect());
+    }
+    el.children(txn).find_map(|c| node_titel(txn, &c, depth + 1))
+}
+
 // ---------- Markdown ----------
 
 fn text_md<T: ReadTxn>(txn: &T, t: &XmlTextRef) -> String {
@@ -1257,6 +1272,36 @@ mod tests {
             <p><span data-type="rating" data-rating="r2" data-votes=""></span></p></body></html>"#;
         { let mut txn = doc.transact_mut(); set_html(&mut txn, &frag, html); }
         doc
+    }
+
+    /// Titel ohne Markdown-Zeichen, aus dem ersten Listenpunkt oder der ersten Zelle, nur bis zum Zeilenumbruch.
+    #[test]
+    fn titel_ist_die_erste_zeile_als_text() {
+        let titel = |html: &str| {
+            let doc = Doc::new();
+            let frag = doc.get_or_insert_xml_fragment(FRAGMENT);
+            { let mut txn = doc.transact_mut(); set_html(&mut txn, &frag, &format!("<html><body>{html}</body></html>")); }
+            let txn = doc.transact();
+            super::titel(&txn, &frag)
+        };
+        assert_eq!(titel("<p></p>"), None);
+        assert_eq!(titel("<p> </p><h2>Plan &amp; <em>Ziel</em></h2>").as_deref(), Some("Plan & Ziel"));
+        assert_eq!(titel("<p><strong>Fetter Titel</strong></p>").as_deref(), Some("Fetter Titel"));
+        assert_eq!(titel("<ul><li>Milch</li><li>Brot</li></ul>").as_deref(), Some("Milch"));
+        assert_eq!(titel("<table><tr><td><p>Tee</p></td><td>3</td></tr></table>").as_deref(), Some("Tee"));
+        assert_eq!(titel("<pre><code>let a = 1;\nlet b = 2;</code></pre>").as_deref(), Some("let a = 1;"));
+        assert_eq!(titel("<p>\u{feff}</p><p>\u{feff}Bericht</p>").as_deref(), Some("Bericht"));
+        assert_eq!(titel(r#"<nav data-type="toc"></nav><h1>Planung</h1>"#).as_deref(), Some("Planung"));
+        assert_eq!(titel(&format!("<p>{}</p>", "ü".repeat(70))), Some("ü".repeat(60)));
+        // Umbruch im Absatz, wie ihn der Editor speichert (der HTML-Import macht daraus zwei Absätze)
+        let doc = Doc::new();
+        let frag = doc.get_or_insert_xml_fragment(FRAGMENT);
+        let mut txn = doc.transact_mut();
+        let p: XmlElementRef = frag.push_back(&mut txn, XmlElementPrelim::new("paragraph", Vec::<XmlIn>::new()));
+        p.push_back(&mut txn, XmlTextPrelim::new("Eins"));
+        p.push_back(&mut txn, XmlElementPrelim::new("hardBreak", Vec::<XmlIn>::new()));
+        p.push_back(&mut txn, XmlTextPrelim::new("Zwei"));
+        assert_eq!(super::titel(&txn, &frag).as_deref(), Some("Eins"));
     }
 
     /// Breite Tabellen auf eine Querseite samt Überschrift, Zeilen nur ungeteilt, wenn sie sicher auf die Seite passen.
